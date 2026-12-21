@@ -366,6 +366,26 @@ test('should strip invalid rings when converting ArcGIS Polygons to GeoJSON', fu
   t.equal(output.type, 'Polygon');
 });
 
+test('should skip empty rings when converting ArcGIS Polygons to GeoJSON', function (t) {
+  t.plan(1);
+
+  const input = {
+    rings: [
+      [],
+      [[-122.63, 45.52], [-122.57, 45.53], [-122.52, 45.50], [-122.49, 45.48], [-122.63, 45.52]]
+    ]
+  };
+
+  const output = arcgisToGeoJSON(input);
+
+  t.deepEqual(output, {
+    type: 'Polygon',
+    coordinates: [
+      [[-122.63, 45.52], [-122.49, 45.48], [-122.52, 45.50], [-122.57, 45.53], [-122.63, 45.52]]
+    ]
+  });
+});
+
 test('should properly close rings when converting an ArcGIS Polygon in a GeoJSON MultiPolygon', function (t) {
   t.plan(2);
 

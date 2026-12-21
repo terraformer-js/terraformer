@@ -5,7 +5,7 @@ import { pointsEqual } from '@terraformer/common';
 
 // checks if the first and last points of a ring are equal and closes the ring
 export const closeRing = (coordinates) => {
-  if (!pointsEqual(coordinates[0], coordinates[coordinates.length - 1])) {
+  if (coordinates.length && !pointsEqual(coordinates[0], coordinates[coordinates.length - 1])) {
     coordinates.push(coordinates[0]);
   }
   return coordinates;

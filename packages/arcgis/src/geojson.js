@@ -12,6 +12,9 @@ import {
 // used for converting GeoJSON Polygons to ArcGIS Polygons
 const orientRings = (poly) => {
   const output = [];
+  if (!poly.length) {
+    return output;
+  }
   const polygon = poly.slice(0);
   const outerRing = closeRing(polygon.shift().slice(0));
   if (outerRing.length >= 4) {
@@ -49,6 +52,16 @@ const flattenMultiPolygonRings = (rings) => {
   return output;
 };
 
+// GeoJSON allows empty coordinate arrays, so look for the first position
+// before checking it for a z value
+const hasZ = (coordinates) => {
+  let position = coordinates;
+  while (Array.isArray(position[0])) {
+    position = position[0];
+  }
+  return position[2] != null;
+};
+
 export const geojsonToArcGIS = (geojson, idAttribute) => {
   idAttribute = idAttribute || 'OBJECTID';
   const spatialReference = { wkid: 4326 };
@@ -66,35 +79,35 @@ export const geojsonToArcGIS = (geojson, idAttribute) => {
       break;
     case 'MultiPoint':
       result.points = geojson.coordinates.slice(0);
-      if (geojson.coordinates[0][2] != null) {
+      if (hasZ(geojson.coordinates)) {
         result.hasZ = true;
       }
       result.spatialReference = spatialReference;
       break;
     case 'LineString':
-      result.paths = [geojson.coordinates.slice(0)];
-      if (geojson.coordinates[0][2] != null) {
+      result.paths = geojson.coordinates.length ? [geojson.coordinates.slice(0)] : [];
+      if (hasZ(geojson.coordinates)) {
         result.hasZ = true;
       }
       result.spatialReference = spatialReference;
       break;
     case 'MultiLineString':
       result.paths = geojson.coordinates.slice(0);
-      if (geojson.coordinates[0][0][2] != null) {
+      if (hasZ(geojson.coordinates)) {
         result.hasZ = true;
       }
       result.spatialReference = spatialReference;
       break;
     case 'Polygon':
       result.rings = orientRings(geojson.coordinates.slice(0));
-      if (geojson.coordinates[0][0][2] != null) {
+      if (hasZ(geojson.coordinates)) {
         result.hasZ = true;
       }
       result.spatialReference = spatialReference;
       break;
     case 'MultiPolygon':
       result.rings = flattenMultiPolygonRings(geojson.coordinates.slice(0));
-      if (geojson.coordinates[0][0][0][2] != null) {
+      if (hasZ(geojson.coordinates)) {
         result.hasZ = true;
       }
       result.spatialReference = spatialReference;

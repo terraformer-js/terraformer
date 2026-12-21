@@ -275,6 +275,19 @@ test('should strip invalid rings when converting a GeoJSON Polygon to and ArcGIS
   });
 });
 
+test('should convert GeoJSON geometries with empty coordinates', function (t) {
+  t.plan(6);
+
+  const spatialReference = { wkid: 4326 };
+
+  t.deepEqual(geojsonToArcGIS({ type: 'MultiPoint', coordinates: [] }), { points: [], spatialReference });
+  t.deepEqual(geojsonToArcGIS({ type: 'LineString', coordinates: [] }), { paths: [], spatialReference });
+  t.deepEqual(geojsonToArcGIS({ type: 'MultiLineString', coordinates: [] }), { paths: [], spatialReference });
+  t.deepEqual(geojsonToArcGIS({ type: 'Polygon', coordinates: [] }), { rings: [], spatialReference });
+  t.deepEqual(geojsonToArcGIS({ type: 'Polygon', coordinates: [[]] }), { rings: [], spatialReference });
+  t.deepEqual(geojsonToArcGIS({ type: 'MultiPolygon', coordinates: [] }), { rings: [], spatialReference });
+});
+
 test('should close ring when converting a GeoJSON Polygon w/ a hole to an ArcGIS Polygon', function (t) {
   t.plan(1);
 
