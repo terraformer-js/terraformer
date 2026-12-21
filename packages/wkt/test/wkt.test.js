@@ -91,6 +91,19 @@ test('should parse a POINT with scientific notation coordinates', function (t) {
   });
 });
 
+test('should parse coordinates with a plus sign or a bare decimal point', function (t) {
+  t.plan(1);
+
+  const input = 'LINESTRING (+30 .5, 10. -.25, -1.e1 +.5E+1)';
+
+  const output = wktToGeoJSON(input);
+
+  t.deepEqual(output, {
+    type: 'LineString',
+    coordinates: [[30, 0.5], [10, -0.25], [-10, 5]]
+  });
+});
+
 test('should parse a LINESTRING', function (t) {
   t.plan(1);
 
