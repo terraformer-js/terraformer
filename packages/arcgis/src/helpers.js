@@ -1,6 +1,3 @@
-/* Copyright (c) 2012-2019 Environmental Systems Research Institute, Inc.
- * Apache-2.0 */
-
 import { pointsEqual } from '@terraformer/common';
 
 // checks if the first and last points of a ring are equal and closes the ring

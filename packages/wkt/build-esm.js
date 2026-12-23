@@ -1,8 +1,8 @@
-const fs = require('fs');
-const jison = require('jison');
+import { readFileSync, writeFileSync } from 'fs';
+import jison from 'jison';
 
-const grammar = fs.readFileSync('./src/wkt.yy', 'utf8');
-let wrapper = fs.readFileSync('./src/wkt.js', 'utf8');
+const grammar = readFileSync('./src/wkt.yy', 'utf8');
+let wrapper = readFileSync('./src/wkt.js', 'utf8');
 
 const Parser = jison.Parser;
 const parser = new Parser(grammar);
@@ -11,4 +11,4 @@ const parser = new Parser(grammar);
 const parserSource = parser.generate({ moduleType: 'es' });
 
 wrapper = wrapper.replace('\'SOURCE\';', parserSource);
-fs.writeFileSync('./src/index.js', wrapper, 'utf8');
+writeFileSync('./src/index.js', wrapper, 'utf8');

@@ -2,7 +2,7 @@ import {
   EARTH_RADIUS,
   DEGREES_PER_RADIAN,
   RADIANS_PER_DEGREE
-} from './constants';
+} from './constants.js';
 
 /*
 Internal: Convert radians to degrees. Used by spatial reference converters.

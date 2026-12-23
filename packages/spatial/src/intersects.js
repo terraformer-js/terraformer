@@ -2,8 +2,8 @@ import {
   arraysIntersectArrays
 } from '@terraformer/common';
 
-import { warn } from './util';
-import { within } from './within';
+import { warn } from './util.js';
+import { within } from './within.js';
 
 export const intersects = (geoJSON, comparisonGeoJSON) => {
   // if we are passed a feature, use the polygon inside instead

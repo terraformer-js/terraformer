@@ -13,17 +13,14 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        node: [24]
+        node: [24,26]
 
     steps:
-      - name: Reconfigure git to use HTTP authentication
-        uses: actions/checkout@v3
-      - run: >
-          git config --global url."https://github.com/".insteadOf
-          ssh://git@github.com/
-      - name: Use Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v3
+      - name: checkout code
+        uses: actions/checkout@v7
+      - name: use node.js ${{ matrix.node }}
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
-      - run: npm i
+      - run: npm ci
       - run: npm test

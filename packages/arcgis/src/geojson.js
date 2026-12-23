@@ -1,11 +1,8 @@
-/* Copyright (c) 2012-2019 Environmental Systems Research Institute, Inc.
- * Apache-2.0 */
-
 import {
   closeRing,
   ringIsClockwise,
   shallowClone
-} from './helpers';
+} from './helpers.js';
 
 // This function ensures that rings are oriented in the right directions
 // outer rings are clockwise, holes are counterclockwise

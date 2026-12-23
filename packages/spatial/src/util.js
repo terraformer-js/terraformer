@@ -2,9 +2,9 @@ import { pointsEqual } from '@terraformer/common';
 
 import {
   MercatorCRS
-} from './constants';
+} from './constants.js';
 
-import { positionToMercator, positionToGeographic } from './position';
+import { positionToMercator, positionToGeographic } from './position.js';
 
 /*
 Internal: used for sorting

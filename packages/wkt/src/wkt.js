@@ -1,8 +1,5 @@
 /* global parser */ // via jison
 
-/* Copyright (c) 2012-2020 Environmental Systems Research Institute, Inc.
- * MIT */
-
 /** @module Terraformer */
 
 'SOURCE';

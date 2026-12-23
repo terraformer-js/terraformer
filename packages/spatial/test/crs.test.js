@@ -3,7 +3,7 @@ import test from 'tape';
 import {
   toMercator,
   toGeographic
-} from '../src/index';
+} from '../src/index.js';
 
 test('should exist', function (t) {
   t.plan(2);

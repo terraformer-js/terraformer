@@ -7,16 +7,8 @@
   "scripts": {
     "build": "lerna run build",
     "doc": "lerna run doc",
-    "docs:serve": "npm run jsdoc && http-server & onchange -v 'packages/**/*.js' -- npm run jsdoc",
-    "lint": "semistandard | snazzy",
-    "test:node": "node test-helper.js",
-    "test:electron": "browserify packages/**/test/*.js -t [ babelify --presets [ @babel/preset-env ] ] --debug | tape-run",
-    "test:chrome": "browserify packages/**/test/*.js -t [ babelify --presets [ @babel/preset-env ] ] --debug | tape-run --browser chrome",
-    "test:firefox": "browserify packages/**/test/*.js -t [ babelify --presets [ @babel/preset-env ] ] --debug | tape-run --browser firefox",
-    "pretest": "npm run build",
-    "pretest:ci": "npm run build",
-    "test": "npm run lint && npm run test:node",
-    "test:ci": "npm run lint && npm run test:node && npm run test:electron",
+    "lint": "semistandard 'packages/**/*.js'",
+    "test": "npm run build && npm run lint && tape 'packages/*/test/*test.js'",
     "prerelease": "npm run build && npm run doc",
     "release": "lerna publish"
   },
@@ -37,23 +29,12 @@
   },
   "homepage": "https://github.com/terraformer-js/terraformer#readme",
   "devDependencies": {
-    "@babel/cli": "^7.2.3",
-    "@babel/core": "^7.9.0",
-    "@babel/node": "^7.2.2",
-    "@babel/preset-env": "^7.9.5",
-    "@rollup/plugin-babel": "^5.0.0",
-    "@rollup/plugin-json": "^4.1.0",
-    "@rollup/plugin-node-resolve": "^13.3.0",
-    "babelify": "^10.0.0",
-    "browserify": "^16.0.0",
-    "jsdoc": "^4.0.5",
-    "jsdoc-to-markdown": "^9.1.3",
-    "lerna": "^10.0.1",
-    "onchange": "^6.1.0",
-    "rollup": "^2.77.2",
-    "semistandard": "^17.0.0",
-    "snazzy": "^8.0.0",
-    "tape": "^4.0.0"
+    "jsdoc": "^4",
+    "jsdoc-to-markdown": "^9",
+    "lerna": "^10",
+    "rollup": "^5",
+    "semistandard": "^17",
+    "tape": "^4"
   },
   "workspaces": [
     "packages/*"

@@ -1,6 +1,3 @@
-/* Copyright (c) 2012-2019 Environmental Systems Research Institute, Inc.
- * Apache-2.0 */
-
 const isNumber = (n) => !isNaN(parseFloat(n)) && isFinite(n);
 
 const edgeIntersectsEdge = (a1, a2, b1, b2) => {
@@ -51,8 +48,8 @@ export const coordinatesContainPoint = (coordinates, point) => {
   let contains = false;
   for (let i = -1, l = coordinates.length, j = l - 1; ++i < l; j = i) {
     if (((coordinates[i][1] <= point[1] && point[1] < coordinates[j][1]) ||
-         (coordinates[j][1] <= point[1] && point[1] < coordinates[i][1])) &&
-        (point[0] < (coordinates[j][0] - coordinates[i][0]) * (point[1] - coordinates[i][1]) / (coordinates[j][1] - coordinates[i][1]) + coordinates[i][0])) {
+      (coordinates[j][1] <= point[1] && point[1] < coordinates[i][1])) &&
+      (point[0] < (coordinates[j][0] - coordinates[i][0]) * (point[1] - coordinates[i][1]) / (coordinates[j][1] - coordinates[i][1]) + coordinates[i][0])) {
       contains = !contains;
     }
   }

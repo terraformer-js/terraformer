@@ -1,7 +1,7 @@
 import {
   closedPolygon,
   coordinateConvexHull
-} from './util';
+} from './util.js';
 
 export const convexHull = (geojson) => {
   let coordinates = []; let i; let j;

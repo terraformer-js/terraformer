@@ -1,11 +1,8 @@
-/* Copyright (c) 2012-2019 Environmental Systems Research Institute, Inc.
- * Apache-2.0 */
-
 /** @module Terraformer */
 
-import { calculateBounds } from './bounds';
-import { positionToMercator } from './position';
-import { applyConverter } from './util';
+import { calculateBounds } from './bounds.js';
+import { positionToMercator } from './position.js';
+import { applyConverter } from './util.js';
 
 export {
   /**
@@ -26,7 +23,7 @@ export {
    * ```
    */
   applyConverter
-} from './util';
+} from './util.js';
 
 export {
   /**
@@ -46,23 +43,20 @@ export {
    * ```
    */
   calculateBounds
-} from './bounds';
-
-export {
-  /**
-   * WKID [3857](https://epsg.io/3857)
-   * @constant
-   */
-  MercatorCRS
-} from './constants';
+} from './bounds.js';
 
 export {
   /**
    * WKID [4326](https://epsg.io/4326)
    * @constant
    */
-  GeographicCRS
-} from './constants';
+  GeographicCRS,
+  /**
+   * WKID [3857](https://epsg.io/3857)
+   * @constant
+   */
+  MercatorCRS
+} from './constants.js';
 
 /**
  * Calculate the envelope surrounding the input.
@@ -102,10 +96,8 @@ export {
    * positionToGeographic([ -13580978, 5621521 ]) // [ 45, 60  ]
    * ```
    */
-  positionToGeographic
-} from './position';
+  positionToGeographic,
 
-export {
   /**
    * Reprojects the passed Coordinate pair to web mercator (3857) spatial reference.
    * @function
@@ -118,7 +110,7 @@ export {
    * ```
    */
   positionToMercator
-} from './position';
+} from './position.js';
 
 /**
  * Reproject WGS84 (Lat/Lng) GeoJSON to Web Mercator.
@@ -163,10 +155,8 @@ export {
    * }
    * ```
    */
-  convexHull
-} from './convex';
+  convexHull,
 
-export {
   /**
    * Determine whether input GeoJSON has a [convex](https://en.wikipedia.org/wiki/Convex_set) shape.
    * @function
@@ -186,7 +176,7 @@ export {
    * ```
    */
   isConvex
-} from './convex';
+} from './convex.js';
 
 export {
   /**
@@ -209,7 +199,7 @@ export {
    * ```
    */
   polygonContainsPoint
-} from './polygon';
+} from './polygon.js';
 
 // to do: expose a close() method?
 
@@ -238,7 +228,7 @@ export {
    * ```
    */
   within
-} from './within';
+} from './within.js';
 
 export {
   /**
@@ -264,7 +254,7 @@ export {
    * ```
    */
   contains
-} from './contains';
+} from './contains.js';
 
 export {
   /**
@@ -291,7 +281,7 @@ export {
    * ```
    */
   intersects
-} from './intersects';
+} from './intersects.js';
 
 export {
   /**
@@ -310,6 +300,7 @@ export {
    * ```
    */
   toCircle,
+
   /**
    * Reproject Web Mercator GeoJSON to WGS84 (Lat/Long).
    * @function
@@ -327,4 +318,4 @@ export {
    * ```
    */
   toGeographic
-} from './circle';
+} from './circle.js';

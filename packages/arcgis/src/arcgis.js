@@ -1,6 +1,3 @@
-/* Copyright (c) 2012-2019 Environmental Systems Research Institute, Inc.
- * Apache-2.0 */
-
 import {
   arrayIntersectsArray,
   coordinatesContainPoint
@@ -10,7 +7,7 @@ import {
   closeRing,
   ringIsClockwise,
   shallowClone
-} from './helpers';
+} from './helpers.js';
 
 const coordinatesContainCoordinates = (outer, inner) => {
   const intersects = arrayIntersectsArray(outer, inner);

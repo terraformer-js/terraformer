@@ -1,7 +1,7 @@
 import test from 'tape';
-import { GeoJSON } from './mock/geojson';
+import { GeoJSON } from './mock/geojson.js';
 
-import { coordinatesEqual, hasHoles } from '../src/util';
+import { coordinatesEqual, hasHoles } from '../src/util.js';
 
 import {
   toCircle,
@@ -13,7 +13,7 @@ import {
   intersects,
   contains,
   within
-} from '../src/index';
+} from '../src/index.js';
 
 test('should exist', function (t) {
   t.plan(10);

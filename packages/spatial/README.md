@@ -26,8 +26,8 @@ npm install @terraformer/spatial
 ## Terraformer
 
 * [Terraformer](#module_Terraformer)
-    * [.MercatorCRS](#module_Terraformer.MercatorCRS)
     * [.GeographicCRS](#module_Terraformer.GeographicCRS)
+    * [.MercatorCRS](#module_Terraformer.MercatorCRS)
     * [.applyConverter(GeoJSON, function)](#module_Terraformer.applyConverter) ⇒ <code>object</code>
     * [.calculateBounds(GeoJSON)](#module_Terraformer.calculateBounds) ⇒ <code>Array.&lt;Number&gt;</code>
     * [.calculateEnvelope(GeoJSON)](#module_Terraformer.calculateEnvelope) ⇒ <code>Object</code>
@@ -43,16 +43,16 @@ npm install @terraformer/spatial
     * [.toCircle(CoordinatePair, [Radius], [Steps])](#module_Terraformer.toCircle) ⇒ <code>object</code>
     * [.toGeographic(GeoJSON)](#module_Terraformer.toGeographic) ⇒ <code>object</code>
 
-<a name="module_Terraformer.MercatorCRS"></a>
-
-### Terraformer.MercatorCRS
-WKID [3857](https://epsg.io/3857)
-
-**Kind**: static constant of [<code>Terraformer</code>](#module_Terraformer)  
 <a name="module_Terraformer.GeographicCRS"></a>
 
 ### Terraformer.GeographicCRS
 WKID [4326](https://epsg.io/4326)
+
+**Kind**: static constant of [<code>Terraformer</code>](#module_Terraformer)  
+<a name="module_Terraformer.MercatorCRS"></a>
+
+### Terraformer.MercatorCRS
+WKID [3857](https://epsg.io/3857)
 
 **Kind**: static constant of [<code>Terraformer</code>](#module_Terraformer)  
 <a name="module_Terraformer.applyConverter"></a>

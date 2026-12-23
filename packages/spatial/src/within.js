@@ -3,9 +3,9 @@ import {
   pointsEqual
 } from '@terraformer/common';
 
-import { closedPolygon, coordinatesEqual } from './util';
+import { closedPolygon, coordinatesEqual } from './util.js';
 
-import { polygonContainsPoint } from './polygon';
+import { polygonContainsPoint } from './polygon.js';
 
 export const within = (geoJSON, comparisonGeoJSON) => {
   let coordinates, i, contains;

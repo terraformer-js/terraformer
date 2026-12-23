@@ -1,8 +1,8 @@
-import { applyConverter, closedPolygon } from './util';
+import { applyConverter, closedPolygon } from './util.js';
 
 import {
   positionToGeographic
-} from './position';
+} from './position.js';
 
 const VINCENTY = {
   a: 6378137,
@@ -76,7 +76,7 @@ const destinationVincenty = (coords, brng, dist) => {
     sinSigma = Math.sin(sigma);
     cosSigma = Math.cos(sigma);
     deltaSigma = B * sinSigma * (cos2SigmaM + B / 4 * (cosSigma * (-1 + 2 * cos2SigmaM * cos2SigmaM) -
-          B / 6 * cos2SigmaM * (-3 + 4 * sinSigma * sinSigma) * (-3 + 4 * cos2SigmaM * cos2SigmaM)));
+      B / 6 * cos2SigmaM * (-3 + 4 * sinSigma * sinSigma) * (-3 + 4 * cos2SigmaM * cos2SigmaM)));
     sigmaP = sigma;
     sigma = s / (b * A) + deltaSigma;
   }
@@ -86,7 +86,7 @@ const destinationVincenty = (coords, brng, dist) => {
   const lambda = Math.atan2(sinSigma * sinAlpha1, cosU1 * cosSigma - sinU1 * sinSigma * cosAlpha1);
   const C = f / 16 * cosSqAlpha * (4 + f * (4 - 3 * cosSqAlpha));
   const lam = lambda - (1 - C) * f * sinAlpha *
-      (sigma + C * sinSigma * (cos2SigmaM + C * cosSigma * (-1 + 2 * cos2SigmaM * cos2SigmaM)));
+    (sigma + C * sinSigma * (cos2SigmaM + C * cosSigma * (-1 + 2 * cos2SigmaM * cos2SigmaM)));
   const lamFunc = lon1 + (lam * 180 / pi); // converts lam radius to degrees
   const lat2a = lat2 * 180 / pi; // converts lat2a radius to degrees
 
