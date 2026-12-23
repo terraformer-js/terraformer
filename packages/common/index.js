@@ -1,4 +1,4 @@
-const isNumber = (n) => !isNaN(parseFloat(n)) && isFinite(n);
+const isNumber = (n) => !Number.isNaN(parseFloat(n)) && Number.isFinite(n);
 
 const edgeIntersectsEdge = (a1, a2, b1, b2) => {
 	const uaT =

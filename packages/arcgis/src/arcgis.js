@@ -184,7 +184,7 @@ export const arcgisToGeoJSON = (arcgis, idAttribute) => {
 		if (arcgis.attributes) {
 			try {
 				geojson.id = getId(arcgis.attributes, idAttribute);
-			} catch (err) {
+			} catch (_err) {
 				// don't set an id
 			}
 		}
@@ -195,11 +195,7 @@ export const arcgisToGeoJSON = (arcgis, idAttribute) => {
 		geojson.geometry = null;
 	}
 
-	if (
-		arcgis.spatialReference &&
-		arcgis.spatialReference.wkid &&
-		arcgis.spatialReference.wkid !== 4326
-	) {
+	if (arcgis.spatialReference?.wkid !== 4326) {
 		console.warn(
 			"Object converted in non-standard crs - " +
 				JSON.stringify(arcgis.spatialReference),

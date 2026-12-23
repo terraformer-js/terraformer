@@ -113,9 +113,7 @@ export const closedPolygon = (coordinates) => {
 /*
 Internal: safe warning
 */
-export function warn() {
-	const args = Array.prototype.slice.apply(arguments);
-
+export function warn(...args) {
 	if (typeof console !== "undefined" && console.warn) {
 		console.warn.apply(console, args);
 	}

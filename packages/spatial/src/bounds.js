@@ -223,7 +223,7 @@ export const calculateBounds = (geojson) => {
 				return calculateBoundsForGeometryCollection(geojson);
 
 			default:
-				throw new Error("Unknown type: " + geojson.type);
+				throw new Error(`Unknown type: ${geojson.type}`);
 		}
 	}
 	return null;

@@ -1,41 +1,40 @@
 {
-  "name": "terraformer",
-  "private": true,
-  "version": "2.0.0",
-  "description": "A geographic toolkit for dealing with geometry, geography, formats, and building geodatabases",
-  "main": "index.js",
-  "scripts": {
-    "build": "npm run build --workspace=@terraformer/wkt",
-    "doc": "npm run doc --workspaces --if-present",
-    "lint": "npx biome check",
-    "test": "npm run build && npm run lint && node --test 'packages/*/test/*test.js'",
-    "prerelease": "npm run build && npm run doc",
-    "release": "lerna publish"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/terraformer-js/terraformer.git"
-  },
-  "keywords": [
-    "esri",
-    "geojson",
-    "wkt",
-    "spatial"
-  ],
-  "author": "john gravois",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/terraformer-js/terraformer/issues"
-  },
-  "homepage": "https://github.com/terraformer-js/terraformer#readme",
-  "devDependencies": {
-    "@biomejs/biome": "2.6.12",
-    "jsdoc": "^4",
-    "jsdoc-to-markdown": "^9",
-    "lerna": "^10",
-    "semistandard": "^17"
-  },
-  "workspaces": [
-    "packages/*"
-  ]
+	"name": "terraformer",
+	"private": true,
+	"version": "2.0.0",
+	"description": "A geographic toolkit for dealing with geometry, geography, formats, and building geodatabases",
+	"main": "index.js",
+	"scripts": {
+		"build": "npm run build --workspace=@terraformer/wkt",
+		"doc": "npm run doc --workspaces --if-present",
+		"lint": "npx biome check",
+		"test": "npm run build && npm run lint && node --test 'packages/*/test/*test.js'",
+		"prerelease": "npm run build && npm run doc",
+		"release": "lerna publish"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/terraformer-js/terraformer.git"
+	},
+	"keywords": [
+		"esri",
+		"geojson",
+		"wkt",
+		"spatial"
+	],
+	"author": "john gravois",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/terraformer-js/terraformer/issues"
+	},
+	"homepage": "https://github.com/terraformer-js/terraformer#readme",
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12",
+		"jsdoc": "^4",
+		"jsdoc-to-markdown": "^9",
+		"lerna": "^10"
+	},
+	"workspaces": [
+		"packages/*"
+	]
 }

@@ -1,7 +1,6 @@
 /* global parser */ // via jison
 
 /** @module Terraformer */
-
 "SOURCE";
 
 // surface parsing errors to calling code https://github.com/zaach/jison/issues/218
@@ -124,7 +123,7 @@ export const wktToGeoJSON = (element) => {
 	try {
 		res = parser.parse(element);
 	} catch (err) {
-		throw Error("Unable to parse: " + err);
+		throw Error(`Unable to parse: ${err}`);
 	}
 
 	return res;
@@ -138,7 +137,7 @@ const arrayToRing = (arr) => {
 		parts.push(arr[i].join(" "));
 	}
 
-	ret += "(" + parts.join(", ") + ")";
+	ret += `(${parts.join(", ")})`;
 
 	return ret;
 };
@@ -163,7 +162,7 @@ const pointToWKTPoint = (geojson) => {
 	}
 
 	// include coordinates
-	ret += "(" + geojson.coordinates.join(" ") + ")";
+	ret += `(${geojson.coordinates.join(" ")})`;
 
 	return ret;
 };
@@ -367,8 +366,8 @@ export const geojsonToWKT = (geojson) => {
 			for (let i = 0; i < geojson.geometries.length; i++) {
 				parts.push(geojsonToWKT(geojson.geometries[i]));
 			}
-			return ret + "(" + parts.join(", ") + ")";
+			return `${ret}(${parts.join(", ")})`;
 		default:
-			throw Error("Unknown Type: " + geojson.type);
+			throw Error(`Unknown Type: ${geojson.type}`);
 	}
 };

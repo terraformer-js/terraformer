@@ -1,7 +1,7 @@
 import { coordinatesContainPoint } from "@terraformer/common";
 
 export const polygonContainsPoint = (polygon, point) => {
-	if (polygon && polygon.length) {
+	if (polygon?.length) {
 		if (polygon.length === 1) {
 			// polygon with no holes
 			return coordinatesContainPoint(polygon[0], point);
