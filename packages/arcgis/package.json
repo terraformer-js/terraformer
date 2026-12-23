@@ -1,37 +1,37 @@
 {
-  "name": "@terraformer/arcgis",
-  "description": "Convert ArcGIS JSON geometries to GeoJSON geometries and vice-versa.",
-  "version": "2.2.2",
-  "type": "module",
-  "author": "Patrick Arlt <patrick.arlt@gmail.com>",
-  "bugs": {
-    "url": "https://github.com/terraformer-js/terraformer/issues"
-  },
-  "contributors": [
-    "John Gravois <john@bikebbq.com>"
-  ],
-  "dependencies": {
-    "@terraformer/common": "^2.2.2"
-  },
-  "files": [
-    "src/**"
-  ],
-  "homepage": "https://github.com/terraformer-js/terraformer",
-  "keywords": [
-    "arcgis",
-    "convert",
-    "geo",
-    "geojson",
-    "geometry"
-  ],
-  "license": "MIT",
-  "exports": "./src/index.js",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/terraformer-js/terraformer"
-  },
-  "scripts": {
-    "doc": "jsdoc2md --files src/index.js --template README.hbs > README.md"
-  },
-  "gitHead": "8fb60ae0c5a13fb7f31fc29d028d889b22091bfa"
+	"name": "@terraformer/arcgis",
+	"description": "Convert ArcGIS JSON geometries to GeoJSON geometries and vice-versa.",
+	"version": "2.2.2",
+	"type": "module",
+	"author": "Patrick Arlt <patrick.arlt@gmail.com>",
+	"bugs": {
+		"url": "https://github.com/terraformer-js/terraformer/issues"
+	},
+	"contributors": [
+		"John Gravois <john@bikebbq.com>"
+	],
+	"dependencies": {
+		"@terraformer/common": "^2.2.2"
+	},
+	"files": [
+		"src/**"
+	],
+	"homepage": "https://github.com/terraformer-js/terraformer",
+	"keywords": [
+		"arcgis",
+		"convert",
+		"geo",
+		"geojson",
+		"geometry"
+	],
+	"license": "MIT",
+	"exports": "./src/index.js",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/terraformer-js/terraformer"
+	},
+	"scripts": {
+		"doc": "jsdoc2md --files src/index.js --template README.hbs > README.md"
+	},
+	"gitHead": "8fb60ae0c5a13fb7f31fc29d028d889b22091bfa"
 }

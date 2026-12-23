@@ -7,7 +7,7 @@
   "scripts": {
     "build": "npm run build --workspace=@terraformer/wkt",
     "doc": "npm run doc --workspaces --if-present",
-    "lint": "semistandard 'packages/**/*.js'",
+    "lint": "npx biome check",
     "test": "npm run build && npm run lint && node --test 'packages/*/test/*test.js'",
     "prerelease": "npm run build && npm run doc",
     "release": "lerna publish"
@@ -29,6 +29,7 @@
   },
   "homepage": "https://github.com/terraformer-js/terraformer#readme",
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "jsdoc": "^4",
     "jsdoc-to-markdown": "^9",
     "lerna": "^10",

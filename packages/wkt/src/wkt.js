@@ -2,106 +2,106 @@
 
 /** @module Terraformer */
 
-'SOURCE';
+"SOURCE";
 
 // surface parsing errors to calling code https://github.com/zaach/jison/issues/218
-parser.yy.parseError = function (err) {
-  throw err;
+parser.yy.parseError = (err) => {
+	throw err;
 };
 
-function PointArray (point) {
-  this.data = [point];
-  this.type = 'PointArray';
+function PointArray(point) {
+	this.data = [point];
+	this.type = "PointArray";
 }
 
 PointArray.prototype.addPoint = function (point) {
-  if (point.type === 'PointArray') {
-    this.data = this.data.concat(point.data);
-  } else {
-    this.data.push(point);
-  }
+	if (point.type === "PointArray") {
+		this.data = this.data.concat(point.data);
+	} else {
+		this.data.push(point);
+	}
 
-  return this;
+	return this;
 };
 
 PointArray.prototype.toJSON = function () {
-  return this.data;
+	return this.data;
 };
 
-function Ring (point) {
-  this.data = point;
-  this.type = 'Ring';
+function Ring(point) {
+	this.data = point;
+	this.type = "Ring";
 }
 
 Ring.prototype.toJSON = function () {
-  const data = [];
+	const data = [];
 
-  for (let i = 0; i < this.data.data.length; i++) {
-    data.push(this.data.data[i]);
-  }
+	for (let i = 0; i < this.data.data.length; i++) {
+		data.push(this.data.data[i]);
+	}
 
-  return data;
+	return data;
 };
 
-function RingList (ring) {
-  this.data = [ring];
-  this.type = 'RingList';
+function RingList(ring) {
+	this.data = [ring];
+	this.type = "RingList";
 }
 
 RingList.prototype.addRing = function (ring) {
-  this.data.push(ring);
+	this.data.push(ring);
 
-  return this;
+	return this;
 };
 
 RingList.prototype.toJSON = function () {
-  const data = [];
+	const data = [];
 
-  for (let i = 0; i < this.data.length; i++) {
-    data.push(this.data[i].toJSON());
-  }
+	for (let i = 0; i < this.data.length; i++) {
+		data.push(this.data[i].toJSON());
+	}
 
-  if (data.length === 1) {
-    return data;
-  } else {
-    return data;
-  }
+	if (data.length === 1) {
+		return data;
+	} else {
+		return data;
+	}
 };
 
-function GeometryList (geometry) {
-  this.data = [geometry];
-  this.type = 'GeometryList';
+function GeometryList(geometry) {
+	this.data = [geometry];
+	this.type = "GeometryList";
 }
 
 GeometryList.prototype.addGeometry = function (geometry) {
-  this.data.push(geometry);
+	this.data.push(geometry);
 
-  return this;
+	return this;
 };
 
 GeometryList.prototype.toJSON = function () {
-  return this.data;
+	return this.data;
 };
 
-function PolygonList (polygon) {
-  this.data = [polygon];
-  this.type = 'PolygonList';
+function PolygonList(polygon) {
+	this.data = [polygon];
+	this.type = "PolygonList";
 }
 
 PolygonList.prototype.addPolygon = function (polygon) {
-  this.data.push(polygon);
+	this.data.push(polygon);
 
-  return this;
+	return this;
 };
 
 PolygonList.prototype.toJSON = function () {
-  let data = [];
+	let data = [];
 
-  for (let i = 0; i < this.data.length; i++) {
-    data = data.concat([this.data[i].toJSON()]);
-  }
+	for (let i = 0; i < this.data.length; i++) {
+		data = data.concat([this.data[i].toJSON()]);
+	}
 
-  return data;
+	return data;
 };
 
 /**
@@ -119,193 +119,213 @@ PolygonList.prototype.toJSON = function () {
  * ```
  */
 export const wktToGeoJSON = (element) => {
-  let res;
+	let res;
 
-  try {
-    res = parser.parse(element);
-  } catch (err) {
-    throw Error('Unable to parse: ' + err);
-  }
+	try {
+		res = parser.parse(element);
+	} catch (err) {
+		throw Error("Unable to parse: " + err);
+	}
 
-  return res;
+	return res;
 };
 
 const arrayToRing = (arr) => {
-  const parts = [];
-  let ret = '';
+	const parts = [];
+	let ret = "";
 
-  for (let i = 0; i < arr.length; i++) {
-    parts.push(arr[i].join(' '));
-  }
+	for (let i = 0; i < arr.length; i++) {
+		parts.push(arr[i].join(" "));
+	}
 
-  ret += '(' + parts.join(', ') + ')';
+	ret += "(" + parts.join(", ") + ")";
 
-  return ret;
+	return ret;
 };
 
 const pointToWKTPoint = (geojson) => {
-  let ret = 'POINT ';
+	let ret = "POINT ";
 
-  if (geojson.coordinates === undefined || geojson.coordinates.length === 0) {
-    ret += 'EMPTY';
+	if (geojson.coordinates === undefined || geojson.coordinates.length === 0) {
+		ret += "EMPTY";
 
-    return ret;
-  } else if (geojson.coordinates.length === 3) {
-    // 3d or time? default to 3d
-    if (geojson.properties && geojson.properties.m === true) {
-      ret += 'M ';
-    } else {
-      ret += 'Z ';
-    }
-  } else if (geojson.coordinates.length === 4) {
-    // 3d and time
-    ret += 'ZM ';
-  }
+		return ret;
+	} else if (geojson.coordinates.length === 3) {
+		// 3d or time? default to 3d
+		if (geojson.properties && geojson.properties.m === true) {
+			ret += "M ";
+		} else {
+			ret += "Z ";
+		}
+	} else if (geojson.coordinates.length === 4) {
+		// 3d and time
+		ret += "ZM ";
+	}
 
-  // include coordinates
-  ret += '(' + geojson.coordinates.join(' ') + ')';
+	// include coordinates
+	ret += "(" + geojson.coordinates.join(" ") + ")";
 
-  return ret;
+	return ret;
 };
 
 const lineStringToWKTLineString = (geojson) => {
-  let ret = 'LINESTRING ';
+	let ret = "LINESTRING ";
 
-  if (geojson.coordinates === undefined || geojson.coordinates.length === 0 || geojson.coordinates[0].length === 0) {
-    ret += 'EMPTY';
+	if (
+		geojson.coordinates === undefined ||
+		geojson.coordinates.length === 0 ||
+		geojson.coordinates[0].length === 0
+	) {
+		ret += "EMPTY";
 
-    return ret;
-  } else if (geojson.coordinates[0].length === 3) {
-    if (geojson.properties && geojson.properties.m === true) {
-      ret += 'M ';
-    } else {
-      ret += 'Z ';
-    }
-  } else if (geojson.coordinates[0].length === 4) {
-    ret += 'ZM ';
-  }
+		return ret;
+	} else if (geojson.coordinates[0].length === 3) {
+		if (geojson.properties && geojson.properties.m === true) {
+			ret += "M ";
+		} else {
+			ret += "Z ";
+		}
+	} else if (geojson.coordinates[0].length === 4) {
+		ret += "ZM ";
+	}
 
-  ret += arrayToRing(geojson.coordinates);
+	ret += arrayToRing(geojson.coordinates);
 
-  return ret;
+	return ret;
 };
 
 const polygonToWKTPolygon = (geojson) => {
-  let ret = 'POLYGON ';
+	let ret = "POLYGON ";
 
-  if (geojson.coordinates === undefined || geojson.coordinates.length === 0 || geojson.coordinates[0].length === 0) {
-    ret += 'EMPTY';
+	if (
+		geojson.coordinates === undefined ||
+		geojson.coordinates.length === 0 ||
+		geojson.coordinates[0].length === 0
+	) {
+		ret += "EMPTY";
 
-    return ret;
-  } else if (geojson.coordinates[0][0].length === 3) {
-    if (geojson.properties && geojson.properties.m === true) {
-      ret += 'M ';
-    } else {
-      ret += 'Z ';
-    }
-  } else if (geojson.coordinates[0][0].length === 4) {
-    ret += 'ZM ';
-  }
+		return ret;
+	} else if (geojson.coordinates[0][0].length === 3) {
+		if (geojson.properties && geojson.properties.m === true) {
+			ret += "M ";
+		} else {
+			ret += "Z ";
+		}
+	} else if (geojson.coordinates[0][0].length === 4) {
+		ret += "ZM ";
+	}
 
-  ret += '(';
-  const parts = [];
-  for (let i = 0; i < geojson.coordinates.length; i++) {
-    parts.push(arrayToRing(geojson.coordinates[i]));
-  }
+	ret += "(";
+	const parts = [];
+	for (let i = 0; i < geojson.coordinates.length; i++) {
+		parts.push(arrayToRing(geojson.coordinates[i]));
+	}
 
-  ret += parts.join(', ');
-  ret += ')';
+	ret += parts.join(", ");
+	ret += ")";
 
-  return ret;
+	return ret;
 };
 
 const multiPointToWKTMultiPoint = (geojson) => {
-  let ret = 'MULTIPOINT ';
+	let ret = "MULTIPOINT ";
 
-  if (geojson.coordinates === undefined || geojson.coordinates.length === 0 || geojson.coordinates[0].length === 0) {
-    ret += 'EMPTY';
+	if (
+		geojson.coordinates === undefined ||
+		geojson.coordinates.length === 0 ||
+		geojson.coordinates[0].length === 0
+	) {
+		ret += "EMPTY";
 
-    return ret;
-  } else if (geojson.coordinates[0].length === 3) {
-    if (geojson.properties && geojson.properties.m === true) {
-      ret += 'M ';
-    } else {
-      ret += 'Z ';
-    }
-  } else if (geojson.coordinates[0].length === 4) {
-    ret += 'ZM ';
-  }
+		return ret;
+	} else if (geojson.coordinates[0].length === 3) {
+		if (geojson.properties && geojson.properties.m === true) {
+			ret += "M ";
+		} else {
+			ret += "Z ";
+		}
+	} else if (geojson.coordinates[0].length === 4) {
+		ret += "ZM ";
+	}
 
-  ret += arrayToRing(geojson.coordinates);
+	ret += arrayToRing(geojson.coordinates);
 
-  return ret;
+	return ret;
 };
 
 const multiLineStringToWKTMultiLineString = (geojson) => {
-  let ret = 'MULTILINESTRING ';
+	let ret = "MULTILINESTRING ";
 
-  if (geojson.coordinates === undefined || geojson.coordinates.length === 0 || geojson.coordinates[0].length === 0) {
-    ret += 'EMPTY';
+	if (
+		geojson.coordinates === undefined ||
+		geojson.coordinates.length === 0 ||
+		geojson.coordinates[0].length === 0
+	) {
+		ret += "EMPTY";
 
-    return ret;
-  } else if (geojson.coordinates[0][0].length === 3) {
-    if (geojson.properties && geojson.properties.m === true) {
-      ret += 'M ';
-    } else {
-      ret += 'Z ';
-    }
-  } else if (geojson.coordinates[0][0].length === 4) {
-    ret += 'ZM ';
-  }
+		return ret;
+	} else if (geojson.coordinates[0][0].length === 3) {
+		if (geojson.properties && geojson.properties.m === true) {
+			ret += "M ";
+		} else {
+			ret += "Z ";
+		}
+	} else if (geojson.coordinates[0][0].length === 4) {
+		ret += "ZM ";
+	}
 
-  ret += '(';
-  const parts = [];
-  for (let i = 0; i < geojson.coordinates.length; i++) {
-    parts.push(arrayToRing(geojson.coordinates[i]));
-  }
+	ret += "(";
+	const parts = [];
+	for (let i = 0; i < geojson.coordinates.length; i++) {
+		parts.push(arrayToRing(geojson.coordinates[i]));
+	}
 
-  ret += parts.join(', ');
-  ret += ')';
+	ret += parts.join(", ");
+	ret += ")";
 
-  return ret;
+	return ret;
 };
 
 const multiPolygonToWKTMultiPolygon = (geojson) => {
-  let ret = 'MULTIPOLYGON ';
+	let ret = "MULTIPOLYGON ";
 
-  if (geojson.coordinates === undefined || geojson.coordinates.length === 0 || geojson.coordinates[0].length === 0) {
-    ret += 'EMPTY';
+	if (
+		geojson.coordinates === undefined ||
+		geojson.coordinates.length === 0 ||
+		geojson.coordinates[0].length === 0
+	) {
+		ret += "EMPTY";
 
-    return ret;
-  } else if (geojson.coordinates[0][0][0].length === 3) {
-    if (geojson.properties && geojson.properties.m === true) {
-      ret += 'M ';
-    } else {
-      ret += 'Z ';
-    }
-  } else if (geojson.coordinates[0][0][0].length === 4) {
-    ret += 'ZM ';
-  }
+		return ret;
+	} else if (geojson.coordinates[0][0][0].length === 3) {
+		if (geojson.properties && geojson.properties.m === true) {
+			ret += "M ";
+		} else {
+			ret += "Z ";
+		}
+	} else if (geojson.coordinates[0][0][0].length === 4) {
+		ret += "ZM ";
+	}
 
-  ret += '(';
-  const inner = [];
-  for (let c = 0; c < geojson.coordinates.length; c++) {
-    let it = '(';
-    const parts = [];
-    for (let i = 0; i < geojson.coordinates[c].length; i++) {
-      parts.push(arrayToRing(geojson.coordinates[c][i]));
-    }
+	ret += "(";
+	const inner = [];
+	for (let c = 0; c < geojson.coordinates.length; c++) {
+		let it = "(";
+		const parts = [];
+		for (let i = 0; i < geojson.coordinates[c].length; i++) {
+			parts.push(arrayToRing(geojson.coordinates[c][i]));
+		}
 
-    it += parts.join(', ');
-    it += ')';
+		it += parts.join(", ");
+		it += ")";
 
-    inner.push(it);
-  }
+		inner.push(it);
+	}
 
-  ret += inner.join(', ');
-  ret += ')';
+	ret += inner.join(", ");
+	ret += ")";
 
-  return ret;
+	return ret;
 };
 
 /**
@@ -327,28 +347,28 @@ const multiPolygonToWKTMultiPolygon = (geojson) => {
  * ```
  */
 export const geojsonToWKT = (geojson) => {
-  const ret = 'GEOMETRYCOLLECTION';
-  const parts = [];
+	const ret = "GEOMETRYCOLLECTION";
+	const parts = [];
 
-  switch (geojson.type) {
-    case 'Point':
-      return pointToWKTPoint(geojson);
-    case 'LineString':
-      return lineStringToWKTLineString(geojson);
-    case 'Polygon':
-      return polygonToWKTPolygon(geojson);
-    case 'MultiPoint':
-      return multiPointToWKTMultiPoint(geojson);
-    case 'MultiLineString':
-      return multiLineStringToWKTMultiLineString(geojson);
-    case 'MultiPolygon':
-      return multiPolygonToWKTMultiPolygon(geojson);
-    case 'GeometryCollection':
-      for (let i = 0; i < geojson.geometries.length; i++) {
-        parts.push(geojsonToWKT(geojson.geometries[i]));
-      }
-      return ret + '(' + parts.join(', ') + ')';
-    default:
-      throw Error('Unknown Type: ' + geojson.type);
-  }
+	switch (geojson.type) {
+		case "Point":
+			return pointToWKTPoint(geojson);
+		case "LineString":
+			return lineStringToWKTLineString(geojson);
+		case "Polygon":
+			return polygonToWKTPolygon(geojson);
+		case "MultiPoint":
+			return multiPointToWKTMultiPoint(geojson);
+		case "MultiLineString":
+			return multiLineStringToWKTMultiLineString(geojson);
+		case "MultiPolygon":
+			return multiPolygonToWKTMultiPolygon(geojson);
+		case "GeometryCollection":
+			for (let i = 0; i < geojson.geometries.length; i++) {
+				parts.push(geojsonToWKT(geojson.geometries[i]));
+			}
+			return ret + "(" + parts.join(", ") + ")";
+		default:
+			throw Error("Unknown Type: " + geojson.type);
+	}
 };

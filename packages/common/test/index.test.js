@@ -1,7 +1,7 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { arraysIntersectArrays } from '../index.js';
+import assert from "node:assert/strict";
+import test from "node:test";
+import { arraysIntersectArrays } from "../index.js";
 
-test('should exist', function () {
-  assert.ok(arraysIntersectArrays);
+test("should exist", () => {
+	assert.ok(arraysIntersectArrays);
 });
