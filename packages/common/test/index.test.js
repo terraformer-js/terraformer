@@ -1,7 +1,7 @@
-import test from 'tape';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import { arraysIntersectArrays } from '../index.js';
 
-test('should exist', function (t) {
-  t.plan(1);
-  t.ok(arraysIntersectArrays);
+test('should exist', function () {
+  assert.ok(arraysIntersectArrays);
 });

@@ -1,15 +1,13 @@
 
-import test from 'tape';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import { arcgisToGeoJSON } from '../src/index.js';
 
-test('should exist', function (t) {
-  t.plan(1);
-  t.ok(arcgisToGeoJSON);
+test('should exist', function () {
+  assert.ok(arcgisToGeoJSON);
 });
 
-test('should parse an ArcGIS Point in a GeoJSON Point', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Point in a GeoJSON Point', function () {
   const input = {
     x: -66.796875,
     y: 20.0390625,
@@ -20,12 +18,10 @@ test('should parse an ArcGIS Point in a GeoJSON Point', function (t) {
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [-66.796875, 20.0390625]);
+  assert.deepStrictEqual(output.coordinates, [-66.796875, 20.0390625]);
 });
 
-test('should parse an ArcGIS Point in a GeoJSON Point and include z values', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Point in a GeoJSON Point and include z values', function () {
   const input = {
     x: -66.796875,
     y: 20.0390625,
@@ -37,12 +33,10 @@ test('should parse an ArcGIS Point in a GeoJSON Point and include z values', fun
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [-66.796875, 20.0390625, 1]);
+  assert.deepStrictEqual(output.coordinates, [-66.796875, 20.0390625, 1]);
 });
 
-test('should parse an ArcGIS Null Island in a GeoJSON Point', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Null Island in a GeoJSON Point', function () {
   const input = {
     x: 0,
     y: 0,
@@ -53,12 +47,10 @@ test('should parse an ArcGIS Null Island in a GeoJSON Point', function (t) {
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [0, 0]);
+  assert.deepStrictEqual(output.coordinates, [0, 0]);
 });
 
-test('should not pass along geometry when nothing valid is encountered in input', function (t) {
-  t.plan(2);
-
+test('should not pass along geometry when nothing valid is encountered in input', function () {
   const input = {
     geometry: {
       x: 'NaN',
@@ -71,13 +63,11 @@ test('should not pass along geometry when nothing valid is encountered in input'
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.properties.foo, 'bar');
-  t.deepEqual(output.geometry, null);
+  assert.deepStrictEqual(output.properties.foo, 'bar');
+  assert.deepStrictEqual(output.geometry, null);
 });
 
-test('should parse an ArcGIS Polyline in a GeoJSON LineString', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Polyline in a GeoJSON LineString', function () {
   const input = {
     paths: [
       [[6.6796875, 47.8125],
@@ -91,16 +81,14 @@ test('should parse an ArcGIS Polyline in a GeoJSON LineString', function (t) {
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [6.6796875, 47.8125],
     [-65.390625, 52.3828125],
     [-52.3828125, 42.5390625]
   ]);
 });
 
-test('should parse an ArcGIS Polyline in a GeoJSON LineString and include z values', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Polyline in a GeoJSON LineString and include z values', function () {
   const input = {
     paths: [
       [[6.6796875, 47.8125, 1],
@@ -114,16 +102,14 @@ test('should parse an ArcGIS Polyline in a GeoJSON LineString and include z valu
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [6.6796875, 47.8125, 1],
     [-65.390625, 52.3828125, 1],
     [-52.3828125, 42.5390625, 1]
   ]);
 });
 
-test('should parse an ArcGIS Polygon in a GeoJSON Polygon', function (t) {
-  t.plan(2);
-
+test('should parse an ArcGIS Polygon in a GeoJSON Polygon', function () {
   const input = {
     rings: [
       [
@@ -140,7 +126,7 @@ test('should parse an ArcGIS Polygon in a GeoJSON Polygon', function (t) {
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [
       [41.8359375, 71.015625],
       [21.796875, 36.5625],
@@ -149,12 +135,10 @@ test('should parse an ArcGIS Polygon in a GeoJSON Polygon', function (t) {
     ]
   ]);
 
-  t.equal(output.type, 'Polygon');
+  assert.strictEqual(output.type, 'Polygon');
 });
 
-test('should parse an ArcGIS Polygon in a GeoJSON Polygon and include z values', function (t) {
-  t.plan(2);
-
+test('should parse an ArcGIS Polygon in a GeoJSON Polygon and include z values', function () {
   const input = {
     rings: [
       [
@@ -171,7 +155,7 @@ test('should parse an ArcGIS Polygon in a GeoJSON Polygon and include z values',
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [
       [41.8359375, 71.015625, 1],
       [21.796875, 36.5625, 1],
@@ -180,12 +164,10 @@ test('should parse an ArcGIS Polygon in a GeoJSON Polygon and include z values',
     ]
   ]);
 
-  t.equal(output.type, 'Polygon');
+  assert.strictEqual(output.type, 'Polygon');
 });
 
-test('should close rings when parsing an ArcGIS Polygon in a GeoJSON Polygon', function (t) {
-  t.plan(2);
-
+test('should close rings when parsing an ArcGIS Polygon in a GeoJSON Polygon', function () {
   const input = {
     rings: [
       [
@@ -201,7 +183,7 @@ test('should close rings when parsing an ArcGIS Polygon in a GeoJSON Polygon', f
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [
       [41.8359375, 71.015625],
       [21.796875, 36.5625],
@@ -210,12 +192,10 @@ test('should close rings when parsing an ArcGIS Polygon in a GeoJSON Polygon', f
     ]
   ]);
 
-  t.equal(output.type, 'Polygon');
+  assert.strictEqual(output.type, 'Polygon');
 });
 
-test('should parse an ArcGIS Multipoint in a GeoJSON MultiPoint', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Multipoint in a GeoJSON MultiPoint', function () {
   const input = {
     points: [
       [41.8359375, 71.015625],
@@ -229,16 +209,14 @@ test('should parse an ArcGIS Multipoint in a GeoJSON MultiPoint', function (t) {
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [41.8359375, 71.015625],
     [56.953125, 33.75],
     [21.796875, 36.5625]
   ]);
 });
 
-test('should parse an ArcGIS Polyline in a GeoJSON MultiLineString', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Polyline in a GeoJSON MultiLineString', function () {
   const input = {
     paths: [
       [
@@ -257,7 +235,7 @@ test('should parse an ArcGIS Polyline in a GeoJSON MultiLineString', function (t
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [
       [41.8359375, 71.015625],
       [56.953125, 33.75]
@@ -269,9 +247,7 @@ test('should parse an ArcGIS Polyline in a GeoJSON MultiLineString', function (t
   ]);
 });
 
-test('should parse an ArcGIS Polygon in a GeoJSON MultiPolygon', function (t) {
-  t.plan(2);
-
+test('should parse an ArcGIS Polygon in a GeoJSON MultiPolygon', function () {
   const input = {
     rings: [
       [
@@ -321,13 +297,11 @@ test('should parse an ArcGIS Polygon in a GeoJSON MultiPolygon', function (t) {
     ]
   ];
 
-  t.deepEqual(output.coordinates, expected);
-  t.equal(output.type, 'MultiPolygon');
+  assert.deepStrictEqual(output.coordinates, expected);
+  assert.strictEqual(output.type, 'MultiPolygon');
 });
 
-test('should strip invalid rings when converting ArcGIS Polygons to GeoJSON', function (t) {
-  t.plan(2);
-
+test('should strip invalid rings when converting ArcGIS Polygons to GeoJSON', function () {
   const input = {
     rings: [
       [
@@ -352,7 +326,7 @@ test('should strip invalid rings when converting ArcGIS Polygons to GeoJSON', fu
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [
       [-122.63, 45.52],
       [-122.63, 45.52],
@@ -363,12 +337,10 @@ test('should strip invalid rings when converting ArcGIS Polygons to GeoJSON', fu
       [-122.63, 45.52]
     ]
   ]);
-  t.equal(output.type, 'Polygon');
+  assert.strictEqual(output.type, 'Polygon');
 });
 
-test('should skip empty rings when converting ArcGIS Polygons to GeoJSON', function (t) {
-  t.plan(1);
-
+test('should skip empty rings when converting ArcGIS Polygons to GeoJSON', function () {
   const input = {
     rings: [
       [],
@@ -378,7 +350,7 @@ test('should skip empty rings when converting ArcGIS Polygons to GeoJSON', funct
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     type: 'Polygon',
     coordinates: [
       [[-122.63, 45.52], [-122.49, 45.48], [-122.52, 45.50], [-122.57, 45.53], [-122.63, 45.52]]
@@ -386,9 +358,7 @@ test('should skip empty rings when converting ArcGIS Polygons to GeoJSON', funct
   });
 });
 
-test('should properly close rings when converting an ArcGIS Polygon in a GeoJSON MultiPolygon', function (t) {
-  t.plan(2);
-
+test('should properly close rings when converting an ArcGIS Polygon in a GeoJSON MultiPolygon', function () {
   const input = {
     rings: [
       [
@@ -412,7 +382,7 @@ test('should properly close rings when converting an ArcGIS Polygon in a GeoJSON
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEquals(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [
       [
         [-122.63, 45.52],
@@ -434,12 +404,10 @@ test('should properly close rings when converting an ArcGIS Polygon in a GeoJSON
     ]
   ]);
 
-  t.equal(output.type, 'MultiPolygon');
+  assert.strictEqual(output.type, 'MultiPolygon');
 });
 
-test('should parse an ArcGIS MultiPolygon with holes to a GeoJSON MultiPolygon', function (t) {
-  t.plan(2);
-
+test('should parse an ArcGIS MultiPolygon with holes to a GeoJSON MultiPolygon', function () {
   const input = {
     type: 'Polygon',
     rings: [
@@ -480,7 +448,7 @@ test('should parse an ArcGIS MultiPolygon with holes to a GeoJSON MultiPolygon',
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEquals(output.coordinates, [
+  assert.deepStrictEqual(output.coordinates, [
     [
       [[-100.74462180954974, 39.95017165502381], [-100.78856739324887, 34.85708140996771], [-94.41650267263967, 34.89313438177965], [-94.50439384003792, 39.91647453608879], [-100.74462180954974, 39.95017165502381]],
       [[-96.83349180978595, 37.23732027507514], [-95.42724211456674, 36.357601429255965], [-96.5698183075912, 35.57512048069255], [-97.31689323047635, 35.967330282988534], [-96.83349180978595, 37.23732027507514]],
@@ -491,12 +459,10 @@ test('should parse an ArcGIS MultiPolygon with holes to a GeoJSON MultiPolygon',
     ]
   ]);
 
-  t.equal(output.type, 'MultiPolygon');
+  assert.strictEqual(output.type, 'MultiPolygon');
 });
 
-test('should still parse holes outside the outer rings', function (t) {
-  t.plan(1);
-
+test('should still parse holes outside the outer rings', function () {
   const input = {
     rings: [
       [[-122.45, 45.63], [-122.45, 45.68], [-122.39, 45.68], [-122.39, 45.63], [-122.45, 45.63]],
@@ -511,12 +477,10 @@ test('should still parse holes outside the outer rings', function (t) {
     [[-122.46, 45.64], [-122.46, 45.66], [-122.4, 45.66], [-122.4, 45.64], [-122.46, 45.64]]
   ];
 
-  t.deepEquals(output.coordinates, expected);
+  assert.deepStrictEqual(output.coordinates, expected);
 });
 
-test('should parse an ArcGIS Feature into a GeoJSON Feature', function (t) {
-  t.plan(2);
-
+test('should parse an ArcGIS Feature into a GeoJSON Feature', function () {
   const input = {
     geometry: {
       rings: [
@@ -536,19 +500,17 @@ test('should parse an ArcGIS Feature into a GeoJSON Feature', function (t) {
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.geometry.coordinates, [
+  assert.deepStrictEqual(output.geometry.coordinates, [
     [[41.8359375, 71.015625],
       [21.796875, 36.5625],
       [56.953125, 33.75],
       [41.8359375, 71.015625]]
   ]);
 
-  t.equal(output.geometry.type, 'Polygon');
+  assert.strictEqual(output.geometry.type, 'Polygon');
 });
 
-test('should convert ArcGIS JSON with an array of ArcGIS Features into a GeoJSON FeatureCollection', function (t) {
-  t.plan(1);
-
+test('should convert ArcGIS JSON with an array of ArcGIS Features into a GeoJSON FeatureCollection', function () {
   const input = {
     displayFieldName: 'prop0',
     fieldAliases: { prop0: 'prop0' },
@@ -618,7 +580,7 @@ test('should convert ArcGIS JSON with an array of ArcGIS Features into a GeoJSON
 
   const output = arcgisToGeoJSON(input, 'prop0');
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     type: 'FeatureCollection',
     features: [{
       type: 'Feature',
@@ -671,9 +633,7 @@ test('should convert ArcGIS JSON with an array of ArcGIS Features into a GeoJSON
   });
 });
 
-test('should parse an ArcGIS Feature w/ OBJECTID into a GeoJSON Feature', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Feature w/ OBJECTID into a GeoJSON Feature', function () {
   const input = {
     geometry: {
       rings: [
@@ -693,12 +653,10 @@ test('should parse an ArcGIS Feature w/ OBJECTID into a GeoJSON Feature', functi
 
   const output = arcgisToGeoJSON(input);
 
-  t.equal(output.id, 123);
+  assert.strictEqual(output.id, 123);
 });
 
-test('should parse an ArcGIS Feature w/ FID into a GeoJSON Feature', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Feature w/ FID into a GeoJSON Feature', function () {
   const input = {
     geometry: {
       rings: [
@@ -718,12 +676,10 @@ test('should parse an ArcGIS Feature w/ FID into a GeoJSON Feature', function (t
 
   const output = arcgisToGeoJSON(input);
 
-  t.equal(output.id, 123);
+  assert.strictEqual(output.id, 123);
 });
 
-test('should parse an ArcGIS Feature w/ a custom id into a GeoJSON Feature', function (t) {
-  t.plan(1);
-
+test('should parse an ArcGIS Feature w/ a custom id into a GeoJSON Feature', function () {
   const input = {
     geometry: {
       rings: [
@@ -743,12 +699,10 @@ test('should parse an ArcGIS Feature w/ a custom id into a GeoJSON Feature', fun
 
   const output = arcgisToGeoJSON(input, 'FooId');
 
-  t.equal(output.id, 123);
+  assert.strictEqual(output.id, 123);
 });
 
-test('should parse an ArcGIS Feature w/ empty attributes into a GeoJSON Feature', function (t) {
-  t.plan(2);
-
+test('should parse an ArcGIS Feature w/ empty attributes into a GeoJSON Feature', function () {
   const input = {
     geometry: {
       rings: [
@@ -766,7 +720,7 @@ test('should parse an ArcGIS Feature w/ empty attributes into a GeoJSON Feature'
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.geometry.coordinates, [
+  assert.deepStrictEqual(output.geometry.coordinates, [
     [
       [41.8359375, 71.015625],
       [21.796875, 36.5625],
@@ -775,12 +729,10 @@ test('should parse an ArcGIS Feature w/ empty attributes into a GeoJSON Feature'
     ]
   ]);
 
-  t.equal(output.geometry.type, 'Polygon');
+  assert.strictEqual(output.geometry.type, 'Polygon');
 });
 
-test('should parse an ArcGIS Feature w/ no attributes into a GeoJSON Feature', function (t) {
-  t.plan(3);
-
+test('should parse an ArcGIS Feature w/ no attributes into a GeoJSON Feature', function () {
   const input = {
     geometry: {
       rings: [
@@ -799,9 +751,9 @@ test('should parse an ArcGIS Feature w/ no attributes into a GeoJSON Feature', f
 
   const output = arcgisToGeoJSON(input);
 
-  t.equal(output.geometry.type, 'Polygon');
-  t.equal(output.properties, null);
-  t.deepEqual(output.geometry.coordinates, [
+  assert.strictEqual(output.geometry.type, 'Polygon');
+  assert.strictEqual(output.properties, null);
+  assert.deepStrictEqual(output.geometry.coordinates, [
     [
       [41.8359375, 71.015625],
       [21.796875, 36.5625],
@@ -811,9 +763,7 @@ test('should parse an ArcGIS Feature w/ no attributes into a GeoJSON Feature', f
   ]);
 });
 
-test('should parse an ArcGIS Feature w/ no geometry into a GeoJSON Feature', function (t) {
-  t.plan(2);
-
+test('should parse an ArcGIS Feature w/ no geometry into a GeoJSON Feature', function () {
   const input = {
     attributes: {
       foo: 'bar'
@@ -822,13 +772,11 @@ test('should parse an ArcGIS Feature w/ no geometry into a GeoJSON Feature', fun
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.geometry, null);
-  t.deepEqual(output.properties.foo, 'bar');
+  assert.deepStrictEqual(output.geometry, null);
+  assert.deepStrictEqual(output.properties.foo, 'bar');
 });
 
-test('should not allow GeoJSON Feature with id field that is not string or number', function (t) {
-  t.plan(1);
-
+test('should not allow GeoJSON Feature with id field that is not string or number', function () {
   const input = {
     geometry: {
       x: -66.796875,
@@ -848,12 +796,10 @@ test('should not allow GeoJSON Feature with id field that is not string or numbe
   const output = arcgisToGeoJSON(input, 'some_field');
 
   // 'some_field' isn't a number - fallback to OBJECTID
-  t.equal(output.id, 123);
+  assert.strictEqual(output.id, 123);
 });
 
-test('should use a custom field value and not OBJECTID for an id when both are present', function (t) {
-  t.plan(1);
-
+test('should use a custom field value and not OBJECTID for an id when both are present', function () {
   const input = {
     geometry: {
       x: -66.796875,
@@ -871,12 +817,10 @@ test('should use a custom field value and not OBJECTID for an id when both are p
   const output = arcgisToGeoJSON(input, 'otherIdField');
 
   // 'some_field' isn't a number - fallback to OBJECTID
-  t.equal(output.id, 456);
+  assert.strictEqual(output.id, 456);
 });
 
-test('should not allow GeoJSON Feature with id: undefined', function (t) {
-  t.plan(1);
-
+test('should not allow GeoJSON Feature with id: undefined', function () {
   const input = {
     geometry: {
       x: -66.796875,
@@ -894,12 +838,10 @@ test('should not allow GeoJSON Feature with id: undefined', function (t) {
   const output = arcgisToGeoJSON(input);
 
   // output should not have an id key
-  t.equal(true, !('id' in output));
+  assert.strictEqual(true, !('id' in output));
 });
 
-test('should log warning when converting SRID other than 4326 without CRS attribute', function (t) {
-  t.plan(3);
-
+test('should log warning when converting SRID other than 4326 without CRS attribute', function () {
   const input = {
     x: 392917.31,
     y: 298521.34,
@@ -910,7 +852,7 @@ test('should log warning when converting SRID other than 4326 without CRS attrib
 
   // mock out console.warn so we can test logging a warning
   console.warn = function (text) {
-    t.equal(
+    assert.strictEqual(
       true,
       (text.indexOf('Object converted in non-standard crs') !== -1)
     );
@@ -918,13 +860,11 @@ test('should log warning when converting SRID other than 4326 without CRS attrib
   const output = arcgisToGeoJSON(input);
 
   // output should not have a crs key
-  t.equal(true, !('crs' in output));
-  t.deepEqual(output.coordinates, [392917.31, 298521.34]);
+  assert.strictEqual(true, !('crs' in output));
+  assert.deepStrictEqual(output.coordinates, [392917.31, 298521.34]);
 });
 
-test('should not modify the original ArcGIS Geometry', function (t) {
-  t.plan(1);
-
+test('should not modify the original ArcGIS Geometry', function () {
   const input = {
     geometry: {
       rings: [
@@ -948,12 +888,10 @@ test('should not modify the original ArcGIS Geometry', function (t) {
 
   arcgisToGeoJSON(input);
 
-  t.equal(original, JSON.stringify(input));
+  assert.strictEqual(original, JSON.stringify(input));
 });
 
-test('should parse an ArcGIS Extent into a Terraformer GeoJSON Polygon', function (t) {
-  t.plan(2);
-
+test('should parse an ArcGIS Extent into a Terraformer GeoJSON Polygon', function () {
   const input = {
     xmax: -35.5078125,
     ymax: 41.244772343082076,
@@ -966,6 +904,6 @@ test('should parse an ArcGIS Extent into a Terraformer GeoJSON Polygon', functio
 
   const output = arcgisToGeoJSON(input);
 
-  t.deepEqual(output.coordinates, [[[-35.5078125, 41.244772343082076], [-13.7109375, 41.244772343082076], [-13.7109375, 54.36775852406841], [-35.5078125, 54.36775852406841], [-35.5078125, 41.244772343082076]]]);
-  t.equal(output.type, 'Polygon');
+  assert.deepStrictEqual(output.coordinates, [[[-35.5078125, 41.244772343082076], [-13.7109375, 41.244772343082076], [-13.7109375, 54.36775852406841], [-35.5078125, 54.36775852406841], [-35.5078125, 41.244772343082076]]]);
+  assert.strictEqual(output.type, 'Polygon');
 });

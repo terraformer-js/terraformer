@@ -1,14 +1,12 @@
-import test from 'tape';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import { geojsonToArcGIS } from '../src/index.js';
 
-test('should exist', function (t) {
-  t.plan(1);
-  t.ok(geojsonToArcGIS);
+test('should exist', function () {
+  assert.ok(geojsonToArcGIS);
 });
 
-test('should convert a GeoJSON Point to an ArcGIS Point', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Point to an ArcGIS Point', function () {
   const input = {
     type: 'Point',
     coordinates: [-58.7109375, 47.4609375]
@@ -16,7 +14,7 @@ test('should convert a GeoJSON Point to an ArcGIS Point', function (t) {
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     x: -58.7109375,
     y: 47.4609375,
     spatialReference: {
@@ -25,9 +23,7 @@ test('should convert a GeoJSON Point to an ArcGIS Point', function (t) {
   });
 });
 
-test('should convert a GeoJSON Point to an ArcGIS Point and include z values', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Point to an ArcGIS Point and include z values', function () {
   const input = {
     type: 'Point',
     coordinates: [-58.7109375, 47.4609375, 10]
@@ -35,7 +31,7 @@ test('should convert a GeoJSON Point to an ArcGIS Point and include z values', f
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     x: -58.7109375,
     y: 47.4609375,
     z: 10,
@@ -45,9 +41,7 @@ test('should convert a GeoJSON Point to an ArcGIS Point and include z values', f
   });
 });
 
-test('should convert a GeoJSON Point to an ArcGIS Point and include a z value of 0', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Point to an ArcGIS Point and include a z value of 0', function () {
   const input = {
     type: 'Point',
     coordinates: [-58.7109375, 47.4609375, 0]
@@ -55,7 +49,7 @@ test('should convert a GeoJSON Point to an ArcGIS Point and include a z value of
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     x: -58.7109375,
     y: 47.4609375,
     z: 0,
@@ -65,9 +59,7 @@ test('should convert a GeoJSON Point to an ArcGIS Point and include a z value of
   });
 });
 
-test('should convert a GeoJSON Null Island to an ArcGIS Point', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Null Island to an ArcGIS Point', function () {
   const input = {
     type: 'Point',
     coordinates: [0, 0]
@@ -75,7 +67,7 @@ test('should convert a GeoJSON Null Island to an ArcGIS Point', function (t) {
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     x: 0,
     y: 0,
     spatialReference: {
@@ -84,9 +76,7 @@ test('should convert a GeoJSON Null Island to an ArcGIS Point', function (t) {
   });
 });
 
-test('should convert a GeoJSON LineString to an ArcGIS Polyline', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON LineString to an ArcGIS Polyline', function () {
   const input = {
     type: 'LineString',
     coordinates: [
@@ -98,7 +88,7 @@ test('should convert a GeoJSON LineString to an ArcGIS Polyline', function (t) {
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     paths: [
       [
         [21.4453125, -14.0625],
@@ -112,9 +102,7 @@ test('should convert a GeoJSON LineString to an ArcGIS Polyline', function (t) {
   });
 });
 
-test('should convert a GeoJSON LineString to an ArcGIS Polyline and include z values', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON LineString to an ArcGIS Polyline and include z values', function () {
   const input = {
     type: 'LineString',
     coordinates: [
@@ -126,7 +114,7 @@ test('should convert a GeoJSON LineString to an ArcGIS Polyline and include z va
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     paths: [
       [
         [21.4453125, -14.0625, 10],
@@ -141,9 +129,7 @@ test('should convert a GeoJSON LineString to an ArcGIS Polyline and include z va
   });
 });
 
-test('should convert a GeoJSON Polygon to an ArcGIS Polygon', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Polygon to an ArcGIS Polygon', function () {
   const input = {
     type: 'Polygon',
     coordinates: [
@@ -158,7 +144,7 @@ test('should convert a GeoJSON Polygon to an ArcGIS Polygon', function (t) {
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     rings: [
       [
         [41.8359375, 71.015625],
@@ -173,9 +159,7 @@ test('should convert a GeoJSON Polygon to an ArcGIS Polygon', function (t) {
   });
 });
 
-test('should convert a GeoJSON Polygon to an ArcGIS Polygon and include z values', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Polygon to an ArcGIS Polygon and include z values', function () {
   const input = {
     type: 'Polygon',
     coordinates: [
@@ -190,7 +174,7 @@ test('should convert a GeoJSON Polygon to an ArcGIS Polygon and include z values
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     rings: [
       [
         [41.8359375, 71.015625, 10],
@@ -206,9 +190,7 @@ test('should convert a GeoJSON Polygon to an ArcGIS Polygon and include z values
   });
 });
 
-test('should convert a GeoJSON Polygon w/ a hole to an ArcGIS Polygon w/ 2 rings', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Polygon w/ a hole to an ArcGIS Polygon w/ 2 rings', function () {
   const input = {
     type: 'Polygon',
     coordinates: [
@@ -231,7 +213,7 @@ test('should convert a GeoJSON Polygon w/ a hole to an ArcGIS Polygon w/ 2 rings
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     rings: [
       [[100, 0], [100, 1], [101, 1], [101, 0], [100, 0]],
       [[100.2, 0.2], [100.8, 0.2], [100.8, 0.8], [100.2, 0.8], [100.2, 0.2]]
@@ -242,9 +224,7 @@ test('should convert a GeoJSON Polygon w/ a hole to an ArcGIS Polygon w/ 2 rings
   });
 });
 
-test('should strip invalid rings when converting a GeoJSON Polygon to and ArcGIS Polygon', function (t) {
-  t.plan(1);
-
+test('should strip invalid rings when converting a GeoJSON Polygon to and ArcGIS Polygon', function () {
   const input = {
     type: 'Polygon',
     coordinates: [
@@ -265,7 +245,7 @@ test('should strip invalid rings when converting a GeoJSON Polygon to and ArcGIS
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     rings: [
       [[100, 0], [100, 1], [101, 1], [101, 0], [100, 0]]
     ],
@@ -275,21 +255,17 @@ test('should strip invalid rings when converting a GeoJSON Polygon to and ArcGIS
   });
 });
 
-test('should convert GeoJSON geometries with empty coordinates', function (t) {
-  t.plan(5);
-
+test('should convert GeoJSON geometries with empty coordinates', function () {
   const spatialReference = { wkid: 4326 };
 
-  t.deepEqual(geojsonToArcGIS({ type: 'MultiPoint', coordinates: [] }), { points: [], spatialReference });
-  t.deepEqual(geojsonToArcGIS({ type: 'LineString', coordinates: [] }), { paths: [], spatialReference });
-  t.deepEqual(geojsonToArcGIS({ type: 'MultiLineString', coordinates: [[]] }), { paths: [], spatialReference });
-  t.deepEqual(geojsonToArcGIS({ type: 'Polygon', coordinates: [] }), { rings: [], spatialReference });
-  t.deepEqual(geojsonToArcGIS({ type: 'MultiPolygon', coordinates: [[]] }), { rings: [], spatialReference });
+  assert.deepStrictEqual(geojsonToArcGIS({ type: 'MultiPoint', coordinates: [] }), { points: [], spatialReference });
+  assert.deepStrictEqual(geojsonToArcGIS({ type: 'LineString', coordinates: [] }), { paths: [], spatialReference });
+  assert.deepStrictEqual(geojsonToArcGIS({ type: 'MultiLineString', coordinates: [[]] }), { paths: [], spatialReference });
+  assert.deepStrictEqual(geojsonToArcGIS({ type: 'Polygon', coordinates: [] }), { rings: [], spatialReference });
+  assert.deepStrictEqual(geojsonToArcGIS({ type: 'MultiPolygon', coordinates: [[]] }), { rings: [], spatialReference });
 });
 
-test('should close ring when converting a GeoJSON Polygon w/ a hole to an ArcGIS Polygon', function (t) {
-  t.plan(1);
-
+test('should close ring when converting a GeoJSON Polygon w/ a hole to an ArcGIS Polygon', function () {
   const input = {
     type: 'Polygon',
     coordinates: [
@@ -310,7 +286,7 @@ test('should close ring when converting a GeoJSON Polygon w/ a hole to an ArcGIS
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     rings: [
       [[100, 0], [100, 1], [101, 1], [101, 0], [100, 0]],
       [[100.2, 0.2], [100.8, 0.2], [100.8, 0.8], [100.2, 0.8], [100.2, 0.2]]
@@ -321,9 +297,7 @@ test('should close ring when converting a GeoJSON Polygon w/ a hole to an ArcGIS
   });
 });
 
-test('should convert a GeoJSON MultiPoint to an ArcGIS Multipoint', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON MultiPoint to an ArcGIS Multipoint', function () {
   const input = {
     type: 'MultiPoint',
     coordinates: [
@@ -335,7 +309,7 @@ test('should convert a GeoJSON MultiPoint to an ArcGIS Multipoint', function (t)
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     points: [
       [41.8359375, 71.015625],
       [56.953125, 33.75],
@@ -347,9 +321,7 @@ test('should convert a GeoJSON MultiPoint to an ArcGIS Multipoint', function (t)
   });
 });
 
-test('should convert a GeoJSON MultiPoint to an ArcGIS Multipoint and include z values', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON MultiPoint to an ArcGIS Multipoint and include z values', function () {
   const input = {
     type: 'MultiPoint',
     coordinates: [
@@ -361,7 +333,7 @@ test('should convert a GeoJSON MultiPoint to an ArcGIS Multipoint and include z 
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     points: [
       [41.8359375, 71.015625, 10],
       [56.953125, 33.75, 15],
@@ -374,9 +346,7 @@ test('should convert a GeoJSON MultiPoint to an ArcGIS Multipoint and include z 
   });
 });
 
-test('should convert a GeoJSON MultiLineString to an ArcGIS Polyline', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON MultiLineString to an ArcGIS Polyline', function () {
   const input = {
     type: 'MultiLineString',
     coordinates: [
@@ -393,7 +363,7 @@ test('should convert a GeoJSON MultiLineString to an ArcGIS Polyline', function 
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     paths: [
       [
         [41.8359375, 71.015625],
@@ -410,9 +380,7 @@ test('should convert a GeoJSON MultiLineString to an ArcGIS Polyline', function 
   });
 });
 
-test('should convert a GeoJSON MultiLineString to an ArcGIS Polyline and include z values', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON MultiLineString to an ArcGIS Polyline and include z values', function () {
   const input = {
     type: 'MultiLineString',
     coordinates: [
@@ -429,7 +397,7 @@ test('should convert a GeoJSON MultiLineString to an ArcGIS Polyline and include
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     paths: [
       [
         [41.8359375, 71.015625, 10],
@@ -447,9 +415,7 @@ test('should convert a GeoJSON MultiLineString to an ArcGIS Polyline and include
   });
 });
 
-test('should convert a GeoJSON MultiPolygon to an ArcGIS Polygon', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON MultiPolygon to an ArcGIS Polygon', function () {
   const input = {
     type: 'MultiPolygon',
     coordinates: [
@@ -464,7 +430,7 @@ test('should convert a GeoJSON MultiPolygon to an ArcGIS Polygon', function (t) 
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     rings: [
       [[102, 2], [102, 3], [103, 3], [103, 2], [102, 2]],
       [[100, 0], [100, 1], [101, 1], [101, 0], [100, 0]]
@@ -475,9 +441,7 @@ test('should convert a GeoJSON MultiPolygon to an ArcGIS Polygon', function (t) 
   });
 });
 
-test('should convert a GeoJSON MultiPolygon to an ArcGIS Polygon and include z values', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON MultiPolygon to an ArcGIS Polygon and include z values', function () {
   const input = {
     type: 'MultiPolygon',
     coordinates: [
@@ -492,7 +456,7 @@ test('should convert a GeoJSON MultiPolygon to an ArcGIS Polygon and include z v
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     rings: [
       [[102, 2, 10], [102, 3, 10], [103, 3, 10], [103, 2, 10], [102, 2, 10]],
       [[100, 0, 15], [100, 1, 15], [101, 1, 15], [101, 0, 15], [100, 0, 15]]
@@ -504,9 +468,7 @@ test('should convert a GeoJSON MultiPolygon to an ArcGIS Polygon and include z v
   });
 });
 
-test('should convert a GeoJSON MultiPolygon w/ holes to an ArcGIS Polygon', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON MultiPolygon w/ holes to an ArcGIS Polygon', function () {
   const input = {
     type: 'MultiPolygon',
     coordinates: [
@@ -521,7 +483,7 @@ test('should convert a GeoJSON MultiPolygon w/ holes to an ArcGIS Polygon', func
   };
 
   const output = geojsonToArcGIS(input);
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     spatialReference: {
       wkid: 4326
     },
@@ -550,9 +512,7 @@ test('should convert a GeoJSON MultiPolygon w/ holes to an ArcGIS Polygon', func
   });
 });
 
-test('should close rings when converting a GeoJSON MultiPolygon w/ holes to an ArcGIS Polygon', function (t) {
-  t.plan(1);
-
+test('should close rings when converting a GeoJSON MultiPolygon w/ holes to an ArcGIS Polygon', function () {
   const input = {
     type: 'MultiPolygon',
     coordinates: [
@@ -567,7 +527,7 @@ test('should close rings when converting a GeoJSON MultiPolygon w/ holes to an A
   };
 
   const output = geojsonToArcGIS(input);
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     spatialReference: {
       wkid: 4326
     },
@@ -597,9 +557,7 @@ test('should close rings when converting a GeoJSON MultiPolygon w/ holes to an A
   });
 });
 
-test('should convert a GeoJSON Feature into an ArcGIS Feature', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Feature into an ArcGIS Feature', function () {
   const input = {
     type: 'Feature',
     id: 'foo',
@@ -621,7 +579,7 @@ test('should convert a GeoJSON Feature into an ArcGIS Feature', function (t) {
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     geometry: {
       rings: [
         [
@@ -642,9 +600,7 @@ test('should convert a GeoJSON Feature into an ArcGIS Feature', function (t) {
   });
 });
 
-test('should convert a GeoJSON Feature into an ArcGIS Feature w/ a custom id', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON Feature into an ArcGIS Feature w/ a custom id', function () {
   const input = {
     type: 'Feature',
     id: 'foo',
@@ -664,7 +620,7 @@ test('should convert a GeoJSON Feature into an ArcGIS Feature w/ a custom id', f
 
   const output = geojsonToArcGIS(input, 'myId');
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     geometry: {
       rings: [
         [
@@ -685,9 +641,7 @@ test('should convert a GeoJSON Feature into an ArcGIS Feature w/ a custom id', f
   });
 });
 
-test('should allow converting a GeoJSON Feature to an ArcGIS Feature with no properties or geometry', function (t) {
-  t.plan(1);
-
+test('should allow converting a GeoJSON Feature to an ArcGIS Feature with no properties or geometry', function () {
   const input = {
     type: 'Feature',
     id: 'foo',
@@ -697,16 +651,14 @@ test('should allow converting a GeoJSON Feature to an ArcGIS Feature with no pro
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, {
+  assert.deepStrictEqual(output, {
     attributes: {
       OBJECTID: 'foo'
     }
   });
 });
 
-test('should convert a GeoJSON FeatureCollection into an array of ArcGIS Feature JSON', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON FeatureCollection into an array of ArcGIS Feature JSON', function () {
   const input = {
     type: 'FeatureCollection',
     features: [{
@@ -752,7 +704,7 @@ test('should convert a GeoJSON FeatureCollection into an array of ArcGIS Feature
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, [{
+  assert.deepStrictEqual(output, [{
     geometry: {
       x: 102,
       y: 0.5,
@@ -797,9 +749,7 @@ test('should convert a GeoJSON FeatureCollection into an array of ArcGIS Feature
   }]);
 });
 
-test('should convert a GeoJSON GeometryCollection into an array of ArcGIS Geometries', function (t) {
-  t.plan(1);
-
+test('should convert a GeoJSON GeometryCollection into an array of ArcGIS Geometries', function () {
   const input = {
     type: 'GeometryCollection',
     geometries: [{
@@ -816,7 +766,7 @@ test('should convert a GeoJSON GeometryCollection into an array of ArcGIS Geomet
 
   const output = geojsonToArcGIS(input);
 
-  t.deepEqual(output, [{
+  assert.deepStrictEqual(output, [{
     rings: [
       [[-95, 43],
         [-95, 50],
@@ -846,9 +796,7 @@ test('should convert a GeoJSON GeometryCollection into an array of ArcGIS Geomet
   }]);
 });
 
-test('should not modify the original GeoJSON object', function (t) {
-  t.plan(1);
-
+test('should not modify the original GeoJSON object', function () {
   const geojson = {
     type: 'FeatureCollection',
     features: [{
@@ -896,5 +844,5 @@ test('should not modify the original GeoJSON object', function (t) {
 
   geojsonToArcGIS(geojson);
 
-  t.deepEqual(original, JSON.stringify(geojson));
+  assert.deepStrictEqual(original, JSON.stringify(geojson));
 });

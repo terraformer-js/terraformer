@@ -5,9 +5,9 @@
   "description": "A geographic toolkit for dealing with geometry, geography, formats, and building geodatabases",
   "main": "index.js",
   "scripts": {
-    "build": "lerna run build",
-    "doc": "lerna run doc",
-    "lint": "semistandard 'packages/**/*.js' --fix",
+    "build": "npm run build --workspace=@terraformer/wkt",
+    "doc": "npm run doc --workspaces --if-present",
+    "lint": "semistandard 'packages/**/*.js'",
     "test": "npm run build && npm run lint && node --test 'packages/*/test/*test.js'",
     "prerelease": "npm run build && npm run doc",
     "release": "lerna publish"
@@ -32,8 +32,7 @@
     "jsdoc": "^4",
     "jsdoc-to-markdown": "^9",
     "lerna": "^10",
-    "semistandard": "^17",
-    "tape": "^4"
+    "semistandard": "^17"
   },
   "workspaces": [
     "packages/*"

@@ -1,15 +1,13 @@
 
-import test from 'tape';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import { geojsonToWKT } from '../src/index.js';
 
-test('should exist', function (t) {
-  t.plan(1);
-  t.ok(geojsonToWKT);
+test('should exist', function () {
+  assert.ok(geojsonToWKT);
 });
 
-test('should turn a GeoJSON Point into WKT', function (t) {
-  t.plan(1);
-
+test('should turn a GeoJSON Point into WKT', function () {
   const input = {
     type: 'Point',
     coordinates: [30, 10]
@@ -17,12 +15,10 @@ test('should turn a GeoJSON Point into WKT', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POINT (30 10)');
+  assert.deepStrictEqual(output, 'POINT (30 10)');
 });
 
-test('should convert a POINT with Z', function (t) {
-  t.plan(1);
-
+test('should convert a POINT with Z', function () {
   const input = {
     type: 'Point',
     coordinates: [30, 10, 10]
@@ -30,12 +26,10 @@ test('should convert a POINT with Z', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POINT Z (30 10 10)');
+  assert.deepStrictEqual(output, 'POINT Z (30 10 10)');
 });
 
-test('should convert a POINT with M (nonstandard)', function (t) {
-  t.plan(1);
-
+test('should convert a POINT with M (nonstandard)', function () {
   const input = {
     properties: { m: true },
     type: 'Point',
@@ -44,12 +38,10 @@ test('should convert a POINT with M (nonstandard)', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POINT M (30 10 10)');
+  assert.deepStrictEqual(output, 'POINT M (30 10 10)');
 });
 
-test('should convert a POINT with Z and M', function (t) {
-  t.plan(1);
-
+test('should convert a POINT with Z and M', function () {
   const input = {
     type: 'Point',
     coordinates: [30, 10, 10, 12]
@@ -57,12 +49,10 @@ test('should convert a POINT with Z and M', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POINT ZM (30 10 10 12)');
+  assert.deepStrictEqual(output, 'POINT ZM (30 10 10 12)');
 });
 
-test('should convert an empty POINT', function (t) {
-  t.plan(1);
-
+test('should convert an empty POINT', function () {
   const input = {
     type: 'Point',
     coordinates: []
@@ -70,12 +60,10 @@ test('should convert an empty POINT', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POINT EMPTY');
+  assert.deepStrictEqual(output, 'POINT EMPTY');
 });
 
-test('should convert a POLYGON', function (t) {
-  t.plan(1);
-
+test('should convert a POLYGON', function () {
   const input = {
     type: 'Polygon',
     coordinates: [[[30, 10], [20, 20], [30, 20]]]
@@ -83,12 +71,10 @@ test('should convert a POLYGON', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POLYGON ((30 10, 20 20, 30 20))');
+  assert.deepStrictEqual(output, 'POLYGON ((30 10, 20 20, 30 20))');
 });
 
-test('should convert a POLYGON with Z', function (t) {
-  t.plan(1);
-
+test('should convert a POLYGON with Z', function () {
   const input = {
     type: 'Polygon',
     coordinates: [[[30, 10, 1], [20, 20, 2], [30, 20, 3]]]
@@ -96,12 +82,10 @@ test('should convert a POLYGON with Z', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POLYGON Z ((30 10 1, 20 20 2, 30 20 3))');
+  assert.deepStrictEqual(output, 'POLYGON Z ((30 10 1, 20 20 2, 30 20 3))');
 });
 
-test('should convert a POLYGON with ZM', function (t) {
-  t.plan(1);
-
+test('should convert a POLYGON with ZM', function () {
   const input = {
     type: 'Polygon',
     coordinates: [[[30, 10, 1, 3], [20, 20, 2, 2], [30, 20, 3, 1]]]
@@ -109,12 +93,10 @@ test('should convert a POLYGON with ZM', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POLYGON ZM ((30 10 1 3, 20 20 2 2, 30 20 3 1))');
+  assert.deepStrictEqual(output, 'POLYGON ZM ((30 10 1 3, 20 20 2 2, 30 20 3 1))');
 });
 
-test('should convert a POLYGON with M (nonstandard)', function (t) {
-  t.plan(1);
-
+test('should convert a POLYGON with M (nonstandard)', function () {
   const input = {
     properties: { m: true },
     type: 'Polygon',
@@ -123,12 +105,10 @@ test('should convert a POLYGON with M (nonstandard)', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POLYGON M ((30 10 1, 20 20 2, 30 20 3))');
+  assert.deepStrictEqual(output, 'POLYGON M ((30 10 1, 20 20 2, 30 20 3))');
 });
 
-test('should convert an EMPTY POLYGON', function (t) {
-  t.plan(1);
-
+test('should convert an EMPTY POLYGON', function () {
   const input = {
     type: 'Polygon',
     coordinates: []
@@ -136,12 +116,10 @@ test('should convert an EMPTY POLYGON', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'POLYGON EMPTY');
+  assert.deepStrictEqual(output, 'POLYGON EMPTY');
 });
 
-test('should convert a MULTIPOINT', function (t) {
-  t.plan(1);
-
+test('should convert a MULTIPOINT', function () {
   const input = {
     type: 'MultiPoint',
     coordinates: [[30, 10], [20, 20], [30, 20]]
@@ -149,12 +127,10 @@ test('should convert a MULTIPOINT', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOINT (30 10, 20 20, 30 20)');
+  assert.deepStrictEqual(output, 'MULTIPOINT (30 10, 20 20, 30 20)');
 });
 
-test('should convert a MULTIPOINT with Z', function (t) {
-  t.plan(1);
-
+test('should convert a MULTIPOINT with Z', function () {
   const input = {
     type: 'MultiPoint',
     coordinates: [[30, 10, 1], [20, 20, 2], [30, 20, 3]]
@@ -162,12 +138,10 @@ test('should convert a MULTIPOINT with Z', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOINT Z (30 10 1, 20 20 2, 30 20 3)');
+  assert.deepStrictEqual(output, 'MULTIPOINT Z (30 10 1, 20 20 2, 30 20 3)');
 });
 
-test('should convert a MULTIPOINT with ZM', function (t) {
-  t.plan(1);
-
+test('should convert a MULTIPOINT with ZM', function () {
   const input = {
     type: 'MultiPoint',
     coordinates: [[30, 10, 1, 2], [20, 20, 3, 4], [30, 20, 5, 6]]
@@ -175,12 +149,10 @@ test('should convert a MULTIPOINT with ZM', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOINT ZM (30 10 1 2, 20 20 3 4, 30 20 5 6)');
+  assert.deepStrictEqual(output, 'MULTIPOINT ZM (30 10 1 2, 20 20 3 4, 30 20 5 6)');
 });
 
-test('should convert a MULTIPOINT with M (nonstandard)', function (t) {
-  t.plan(1);
-
+test('should convert a MULTIPOINT with M (nonstandard)', function () {
   const input = {
     properties: { m: true },
     type: 'MultiPoint',
@@ -189,12 +161,10 @@ test('should convert a MULTIPOINT with M (nonstandard)', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOINT M (30 10 1, 20 20 2, 30 20 3)');
+  assert.deepStrictEqual(output, 'MULTIPOINT M (30 10 1, 20 20 2, 30 20 3)');
 });
 
-test('should convert an EMPTY MULTIPOINT', function (t) {
-  t.plan(1);
-
+test('should convert an EMPTY MULTIPOINT', function () {
   const input = {
     type: 'MultiPoint',
     coordinates: []
@@ -202,12 +172,10 @@ test('should convert an EMPTY MULTIPOINT', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOINT EMPTY');
+  assert.deepStrictEqual(output, 'MULTIPOINT EMPTY');
 });
 
-test('should convert a LINESTRING with Z', function (t) {
-  t.plan(1);
-
+test('should convert a LINESTRING with Z', function () {
   const input = {
     type: 'LineString',
     coordinates: [[30, 10, 2], [20, 20, 1], [30, 20, 0]]
@@ -215,12 +183,10 @@ test('should convert a LINESTRING with Z', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'LINESTRING Z (30 10 2, 20 20 1, 30 20 0)');
+  assert.deepStrictEqual(output, 'LINESTRING Z (30 10 2, 20 20 1, 30 20 0)');
 });
 
-test('should convert a LINESTRING with ZM', function (t) {
-  t.plan(1);
-
+test('should convert a LINESTRING with ZM', function () {
   const input = {
     type: 'LineString',
     coordinates: [[30, 10, 1, 2], [20, 20, 3, 4], [30, 20, 5, 6]]
@@ -228,12 +194,10 @@ test('should convert a LINESTRING with ZM', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'LINESTRING ZM (30 10 1 2, 20 20 3 4, 30 20 5 6)');
+  assert.deepStrictEqual(output, 'LINESTRING ZM (30 10 1 2, 20 20 3 4, 30 20 5 6)');
 });
 
-test('should convert a LINESTRING with M (nonstandard)', function (t) {
-  t.plan(1);
-
+test('should convert a LINESTRING with M (nonstandard)', function () {
   const input = {
     properties: { m: true },
     type: 'LineString',
@@ -242,12 +206,10 @@ test('should convert a LINESTRING with M (nonstandard)', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'LINESTRING M (30 10 1, 20 20 2, 30 20 3)');
+  assert.deepStrictEqual(output, 'LINESTRING M (30 10 1, 20 20 2, 30 20 3)');
 });
 
-test('should convert an empty LINESTRING', function (t) {
-  t.plan(1);
-
+test('should convert an empty LINESTRING', function () {
   const input = {
     type: 'LineString',
     coordinates: []
@@ -255,12 +217,10 @@ test('should convert an empty LINESTRING', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'LINESTRING EMPTY');
+  assert.deepStrictEqual(output, 'LINESTRING EMPTY');
 });
 
-test('should convert a LINESTRING', function (t) {
-  t.plan(1);
-
+test('should convert a LINESTRING', function () {
   const input = {
     type: 'LineString',
     coordinates: [[30, 10], [20, 20], [30, 20]]
@@ -268,12 +228,10 @@ test('should convert a LINESTRING', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'LINESTRING (30 10, 20 20, 30 20)');
+  assert.deepStrictEqual(output, 'LINESTRING (30 10, 20 20, 30 20)');
 });
 
-test('should convert a MULTILINESTRING', function (t) {
-  t.plan(1);
-
+test('should convert a MULTILINESTRING', function () {
   const input = {
     type: 'MultiLineString',
     coordinates: [[[30, 10], [20, 20], [30, 20]]]
@@ -281,12 +239,10 @@ test('should convert a MULTILINESTRING', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTILINESTRING ((30 10, 20 20, 30 20))');
+  assert.deepStrictEqual(output, 'MULTILINESTRING ((30 10, 20 20, 30 20))');
 });
 
-test('should convert a MULTILINESTRING with Z', function (t) {
-  t.plan(1);
-
+test('should convert a MULTILINESTRING with Z', function () {
   const input = {
     type: 'MultiLineString',
     coordinates: [[[30, 10, 1], [20, 20, 2], [30, 20, 3]]]
@@ -294,12 +250,10 @@ test('should convert a MULTILINESTRING with Z', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTILINESTRING Z ((30 10 1, 20 20 2, 30 20 3))');
+  assert.deepStrictEqual(output, 'MULTILINESTRING Z ((30 10 1, 20 20 2, 30 20 3))');
 });
 
-test('should convert a MULTILINESTRING with Z and M', function (t) {
-  t.plan(1);
-
+test('should convert a MULTILINESTRING with Z and M', function () {
   const input = {
     type: 'MultiLineString',
     coordinates: [[[30, 10, 1, 2], [20, 20, 3, 4], [30, 20, 5, 6]]]
@@ -307,12 +261,10 @@ test('should convert a MULTILINESTRING with Z and M', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTILINESTRING ZM ((30 10 1 2, 20 20 3 4, 30 20 5 6))');
+  assert.deepStrictEqual(output, 'MULTILINESTRING ZM ((30 10 1 2, 20 20 3 4, 30 20 5 6))');
 });
 
-test('should convert a MULTILINESTRING with M (nonstandard)', function (t) {
-  t.plan(1);
-
+test('should convert a MULTILINESTRING with M (nonstandard)', function () {
   const input = {
     properties: { m: true },
     type: 'MultiLineString',
@@ -321,12 +273,10 @@ test('should convert a MULTILINESTRING with M (nonstandard)', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTILINESTRING M ((30 10 1, 20 20 2, 30 20 3))');
+  assert.deepStrictEqual(output, 'MULTILINESTRING M ((30 10 1, 20 20 2, 30 20 3))');
 });
 
-test('should convert an empty MULTILINESTRING', function (t) {
-  t.plan(1);
-
+test('should convert an empty MULTILINESTRING', function () {
   const input = {
     type: 'MultiLineString',
     coordinates: []
@@ -334,12 +284,10 @@ test('should convert an empty MULTILINESTRING', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTILINESTRING EMPTY');
+  assert.deepStrictEqual(output, 'MULTILINESTRING EMPTY');
 });
 
-test('should convert a MULTIPOLYGON', function (t) {
-  t.plan(1);
-
+test('should convert a MULTIPOLYGON', function () {
   const input = {
     type: 'MultiPolygon',
     coordinates: [
@@ -351,12 +299,10 @@ test('should convert a MULTIPOLYGON', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOLYGON (((102 2, 103 2, 103 3, 102 3, 102 2)), ((100 0, 101 0, 101 1, 100 1, 100 0), (100.2 0.2, 100.8 0.2, 100.8 0.8, 100.2 0.8, 100.2 0.2)))');
+  assert.deepStrictEqual(output, 'MULTIPOLYGON (((102 2, 103 2, 103 3, 102 3, 102 2)), ((100 0, 101 0, 101 1, 100 1, 100 0), (100.2 0.2, 100.8 0.2, 100.8 0.8, 100.2 0.8, 100.2 0.2)))');
 });
 
-test('should convert a MULTIPOLYGON with Z', function (t) {
-  t.plan(1);
-
+test('should convert a MULTIPOLYGON with Z', function () {
   const input = {
     type: 'MultiPolygon',
     coordinates: [
@@ -368,12 +314,10 @@ test('should convert a MULTIPOLYGON with Z', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOLYGON Z (((102 2 1, 103 2 2, 103 3 3, 102 3 4, 102 2 5)), ((100 0, 101 0, 101 1, 100 1, 100 0), (100.2 0.2, 100.8 0.2, 100.8 0.8, 100.2 0.8, 100.2 0.2)))');
+  assert.deepStrictEqual(output, 'MULTIPOLYGON Z (((102 2 1, 103 2 2, 103 3 3, 102 3 4, 102 2 5)), ((100 0, 101 0, 101 1, 100 1, 100 0), (100.2 0.2, 100.8 0.2, 100.8 0.8, 100.2 0.8, 100.2 0.2)))');
 });
 
-test('should convert a MULTIPOLYGON with Z and M', function (t) {
-  t.plan(1);
-
+test('should convert a MULTIPOLYGON with Z and M', function () {
   const input = {
     type: 'MultiPolygon',
     coordinates: [
@@ -385,12 +329,10 @@ test('should convert a MULTIPOLYGON with Z and M', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOLYGON ZM (((102 2 1 2, 103 2 3 4, 103 3 5 6, 102 3 7 8, 102 2 9 10)), ((100 0, 101 0, 101 1, 100 1, 100 0), (100.2 0.2, 100.8 0.2, 100.8 0.8, 100.2 0.8, 100.2 0.2)))');
+  assert.deepStrictEqual(output, 'MULTIPOLYGON ZM (((102 2 1 2, 103 2 3 4, 103 3 5 6, 102 3 7 8, 102 2 9 10)), ((100 0, 101 0, 101 1, 100 1, 100 0), (100.2 0.2, 100.8 0.2, 100.8 0.8, 100.2 0.8, 100.2 0.2)))');
 });
 
-test('should convert a MULTIPOLYGON with M (non standard)', function (t) {
-  t.plan(1);
-
+test('should convert a MULTIPOLYGON with M (non standard)', function () {
   const input = {
     type: 'MultiPolygon',
     properties: { m: true },
@@ -403,12 +345,10 @@ test('should convert a MULTIPOLYGON with M (non standard)', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOLYGON M (((102 2 1, 103 2 2, 103 3 3, 102 3 4, 102 2 5)), ((100 0, 101 0, 101 1, 100 1, 100 0), (100.2 0.2, 100.8 0.2, 100.8 0.8, 100.2 0.8, 100.2 0.2)))');
+  assert.deepStrictEqual(output, 'MULTIPOLYGON M (((102 2 1, 103 2 2, 103 3 3, 102 3 4, 102 2 5)), ((100 0, 101 0, 101 1, 100 1, 100 0), (100.2 0.2, 100.8 0.2, 100.8 0.8, 100.2 0.8, 100.2 0.2)))');
 });
 
-test('should convert an EMPTY MULTIPOLYGON', function (t) {
-  t.plan(1);
-
+test('should convert an EMPTY MULTIPOLYGON', function () {
   const input = {
     type: 'MultiPolygon',
     coordinates: []
@@ -416,12 +356,10 @@ test('should convert an EMPTY MULTIPOLYGON', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'MULTIPOLYGON EMPTY');
+  assert.deepStrictEqual(output, 'MULTIPOLYGON EMPTY');
 });
 
-test('should convert a Geometry Collection', function (t) {
-  t.plan(1);
-
+test('should convert a Geometry Collection', function () {
   const input = {
     type: 'GeometryCollection',
     geometries: [
@@ -438,12 +376,10 @@ test('should convert a Geometry Collection', function (t) {
 
   const output = geojsonToWKT(input);
 
-  t.deepEqual(output, 'GEOMETRYCOLLECTION(POINT (100 0), LINESTRING (101 0, 102 1))');
+  assert.deepStrictEqual(output, 'GEOMETRYCOLLECTION(POINT (100 0), LINESTRING (101 0, 102 1))');
 });
 
-test('should fail a conversion on an unknown type', function (t) {
-  t.plan(1);
-
+test('should fail a conversion on an unknown type', function () {
   const input = {
     type: 'MultiPolygonLikeThingy',
     coordinates: []
@@ -453,6 +389,6 @@ test('should fail a conversion on an unknown type', function (t) {
     geojsonToWKT(input);
   } catch (err) {
     const error = err.toString();
-    t.deepEqual(error, 'Error: Unknown Type: MultiPolygonLikeThingy');
+    assert.deepStrictEqual(error, 'Error: Unknown Type: MultiPolygonLikeThingy');
   }
 });
