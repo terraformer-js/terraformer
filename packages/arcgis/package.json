@@ -1,6 +1,6 @@
 {
   "name": "@terraformer/arcgis",
-  "description": "Convert ArcGIS JSON geometries to GeoJSON geometries and vica-versa.",
+  "description": "Convert ArcGIS JSON geometries to GeoJSON geometries and vice-versa.",
   "version": "2.2.2",
   "type": "module",
   "author": "Patrick Arlt <patrick.arlt@gmail.com>",
@@ -14,7 +14,7 @@
     "@terraformer/common": "^2.2.2"
   },
   "files": [
-    "dist/**"
+    "src/**"
   ],
   "homepage": "https://github.com/terraformer-js/terraformer",
   "keywords": [
@@ -25,20 +25,13 @@
     "geometry"
   ],
   "license": "MIT",
-  "main": "dist/t-arcgis.umd.js",
-  "unpkg": "dist/t-arcgis.umd.js",
-  "jsdelivr": "dist/t-arcgis.umd.js",
-  "module": "dist/t-arcgis.esm.js",
+  "exports": "./src/index.js",
   "repository": {
     "type": "git",
     "url": "https://github.com/terraformer-js/terraformer"
   },
   "scripts": {
-    "build": "rollup -c ../../rollup.config.js",
     "doc": "jsdoc2md --files src/index.js --template README.hbs > README.md"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "gitHead": "8fb60ae0c5a13fb7f31fc29d028d889b22091bfa"
 }
