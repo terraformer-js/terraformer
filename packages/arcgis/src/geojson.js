@@ -92,7 +92,7 @@ export const geojsonToArcGIS = (geojson, idAttribute) => {
       result.spatialReference = spatialReference;
       break;
     case 'MultiLineString':
-      result.paths = geojson.coordinates.slice(0);
+      result.paths = geojson.coordinates.filter((line) => line.length);
       if (hasZ(geojson.coordinates)) {
         result.hasZ = true;
       }
