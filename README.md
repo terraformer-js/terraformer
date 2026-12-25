@@ -15,122 +15,132 @@
 
 ## Packages
 
-* [`@terraformer/spatial`](./packages/spatial/README.md) - Spatial predicates for [GeoJSON](https://tools.ietf.org/html/rfc7946).
-* [`@terraformer/arcgis`](./packages/arcgis/README.md)  -  Convert ArcGIS JSON geometries to GeoJSON geometries and vice versa.
-* [`@terraformer/wkt`](./packages/wkt/README.md) - Convert WKT geometries to GeoJSON geometries and vice versa.
+- [`@terraformer/spatial`](./packages/spatial/README.md) - Spatial predicates for [GeoJSON](https://tools.ietf.org/html/rfc7946).
+- [`@terraformer/arcgis`](./packages/arcgis/README.md) - Convert ArcGIS JSON geometries to GeoJSON geometries and vice versa.
+- [`@terraformer/wkt`](./packages/wkt/README.md) - Convert WKT geometries to GeoJSON geometries and vice versa.
 
 ## FAQ
 
 <details>
   <summary>What's the difference between this and <a href="https://github.com/Esri/Terraformer">Esri/Terraformer</a>?</summary>
 
-  Very little!
+Very little!
 
-  This project is a standalone [ES Module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) port of the original Terraformer project _without_ the [Primitives](https://terraformer-js.github.io/core/#terraformerprimitive).
+This project is a standalone [ES Module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) port of the original Terraformer project _without_ the [Primitives](https://terraformer-js.github.io/core/#terraformerprimitive).
 
-  If you found instantiating Primitives tedious or you'd like to [cut down on your bundle size](https://github.com/zakjan/leaflet-lasso/issues/10) by importing only the code from Terraformer that you're actually using, you should consider upgrading.
+If you found instantiating Primitives tedious or you'd like to [cut down on your bundle size](https://github.com/zakjan/leaflet-lasso/issues/10) by importing only the code from Terraformer that you're actually using, you should consider upgrading.
 </details>
 
 <details>
   <summary>I'm already using <code>terraformer</code>. How do I upgrade?</summary>
 
-  Previously it was necessary to instantiate a Terraformer Primitive in order to execute spatial operations
-  ```bash
-  npm install terraformer
-  ```
+Previously it was necessary to instantiate a Terraformer Primitive in order to execute spatial operations
 
-  ```js
-  const Terraformer = require('terraformer')
+```bash
+npm install terraformer
+```
 
-  const polygon = new Terraformer.Primitive({
-    type: "LineString",
-    coordinates: [
-      [ 100, 0 ], [ -45, 122 ], [ 80, -60 ]
-    ]
-  })
+```js
+const Terraformer = require("terraformer");
 
-  polygon.convexHull()
-  ```
+const polygon = new Terraformer.Primitive({
+	type: "LineString",
+	coordinates: [
+		[100, 0],
+		[-45, 122],
+		[80, -60],
+	],
+});
 
-  Now you'll work directly with raw [GeoJSON](https://tools.ietf.org/html/rfc7946)
-  ```
-  npm install @terraformer/spatial
-  ```
-  ```js
-  import { convexHull } from '@terraformer/spatial'
+polygon.convexHull();
+```
 
-  convexHull({
-    type: "LineString",
-    coordinates: [
-      [ 100, 0 ], [ -45, 122 ], [ 80, -60 ]
-    ]
-  })
-  ```
+Now you'll work directly with raw [GeoJSON](https://tools.ietf.org/html/rfc7946)
+
+```
+npm install @terraformer/spatial
+```
+```js
+import { convexHull } from "@terraformer/spatial";
+
+convexHull({
+	type: "LineString",
+	coordinates: [
+		[100, 0],
+		[-45, 122],
+		[80, -60],
+	],
+});
+```
 
 </details>
 
 <details>
   <summary>I'm already using <code>terraformer-wkt-parser</code>. How do I upgrade?</summary>
 
-  Instead of this:
-  ```bash
-  npm install terraformer-wkt-parser
-  ```
+Instead of this:
 
-  ```js
-  var wkt = require('terraformer-wkt-parser')
+```bash
+npm install terraformer-wkt-parser
+```
 
-  // parse a WKT file and turn it into GeoJSON
-  wkt.parse('LINESTRING (30 10, 10 30, 40 40)')
-  wkt.convert(/* ... */)
-  ```
+```js
+var wkt = require("terraformer-wkt-parser");
 
-  You'll do this:
-  ```
-  npm install @terraformer/wkt
-  ```
-  ```js
-  import { wktToGeoJSON, geojsonToWkt } from '@terraformer/wkt'
+// parse a WKT file and turn it into GeoJSON
+wkt.parse("LINESTRING (30 10, 10 30, 40 40)");
+wkt.convert(/* ... */);
+```
 
-  wktToGeoJSON(/* ... */)
-  geojsonToWKT(/* ... */)
-  ```
+You'll do this:
+
+```
+npm install @terraformer/wkt
+```
+```js
+import { wktToGeoJSON, geojsonToWkt } from "@terraformer/wkt";
+
+wktToGeoJSON(/* ... */);
+geojsonToWKT(/* ... */);
+```
 </details>
 
 <details>
   <summary>I'm already using <code>terraformer-arcgis-parser</code>. How do I upgrade?</summary>
 
-  Instead of this:
-  ```bash
-  npm install terraformer-arcgis-parser
-  ```
+Instead of this:
 
-  ```js
-  var ArcGIS = require('terraformer-arcgis-parser')
+```bash
+npm install terraformer-arcgis-parser
+```
 
-  // parse ArcGIS JSON and turn it into GeoJSON
-  ArcGIS.parse()
-  ArcGIS.convert()
-  ```
+```js
+var ArcGIS = require("terraformer-arcgis-parser");
 
-  You'll do this:
-  ```
-  npm install @terraformer/arcgis
-  ```
-  ```js
-  const { arcgisToGeoJSON, geojsonToArcGIS } from '@terraformer/arcgis'
+// parse ArcGIS JSON and turn it into GeoJSON
+ArcGIS.parse();
+ArcGIS.convert();
+```
 
-  arcgisToGeoJSON(/* ... */)
-  geojsonToArcGIS(/* ... */)
-  ```
+You'll do this:
+
+```
+npm install @terraformer/arcgis
+```
+```js
+const { arcgisToGeoJSON, geojsonToArcGIS } from '@terraformer/arcgis'
+
+arcgisToGeoJSON(/* ... */)
+geojsonToArcGIS(/* ... */)
+```
 </details>
 
 <details>
   <summary>What about <code>terraformer-geostore</code>?</summary>
 
-  This repo does **not** include a port of https://github.com/Esri/terraformer-geostore and there is no plan to tackle it in the future.
+This repo does **not** include a port of https://github.com/Esri/terraformer-geostore and there is no plan to tackle it in the future.
 
-  Since <code>terraformer-geostore</code> ingests plain ol' [GeoJSON](https://tools.ietf.org/html/rfc7946), you're welcome to keep on using the original code.
+Since <code>terraformer-geostore</code> ingests plain ol' [GeoJSON](https://tools.ietf.org/html/rfc7946), you're welcome to keep on using the original code.
 </details>
 
 ## Contributing

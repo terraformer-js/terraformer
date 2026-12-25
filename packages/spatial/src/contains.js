@@ -1,3 +1,4 @@
-import { within } from './within';
+import { within } from "./within.js";
 
-export const contains = (geoJSON, comparisonGeoJSON) => within(comparisonGeoJSON, geoJSON);
+export const contains = (geoJSON, comparisonGeoJSON) =>
+	within(comparisonGeoJSON, geoJSON);

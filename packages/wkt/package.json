@@ -1,45 +1,38 @@
 {
-  "name": "@terraformer/wkt",
-  "description": "Tools to convert WKT geometries to GeoJSON geometries and vica-versa.",
-  "version": "2.2.2",
-  "author": "Jerry Sievert <code@legitimatesounding.com> (http://legitimatesounding.com)",
-  "bugs": {
-    "url": "https://github.com/terraformer-js/terraformer/issues"
-  },
-  "contributors": [
-    "John Gravois <john@bikebbq.com>"
-  ],
-  "devDependencies": {
-    "jison": "https://github.com/GabrielRatener/jison"
-  },
-  "files": [
-    "dist/**"
-  ],
-  "homepage": "https://github.com/terraformer-js/terraformer",
-  "keywords": [
-    "wkt",
-    "convert",
-    "geo",
-    "geojson",
-    "geometry"
-  ],
-  "license": "MIT",
-  "main": "dist/t-wkt.umd.js",
-  "unpkg": "dist/t-wkt.umd.js",
-  "jsdelivr": "dist/t-wkt.umd.js",
-  "module": "dist/t-wkt.esm.js",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/terraformer-js/terraformer"
-  },
-  "scripts": {
-    "build:module": "node build-esm.js",
-    "prebuild": "npm run build:module",
-    "build": "rollup -c ../../rollup.umd.config.js && rollup -c ../../rollup.esm.config.js",
-    "doc": "jsdoc2md --files src/index.js --template README.hbs > README.md"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "gitHead": "8fb60ae0c5a13fb7f31fc29d028d889b22091bfa"
+	"name": "@terraformer/wkt",
+	"description": "Tools to convert WKT geometries to GeoJSON geometries and vica-versa.",
+	"version": "2.2.2",
+	"type": "module",
+	"author": "Jerry Sievert <code@legitimatesounding.com> (http://legitimatesounding.com)",
+	"bugs": {
+		"url": "https://github.com/terraformer-js/terraformer/issues"
+	},
+	"contributors": [
+		"John Gravois <john@bikebbq.com>"
+	],
+	"devDependencies": {
+		"jison": "https://github.com/GabrielRatener/jison"
+	},
+	"files": [
+		"src/**"
+	],
+	"homepage": "https://github.com/terraformer-js/terraformer",
+	"keywords": [
+		"wkt",
+		"convert",
+		"geo",
+		"geojson",
+		"geometry"
+	],
+	"license": "MIT",
+	"exports": "./src/index.js",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/terraformer-js/terraformer"
+	},
+	"scripts": {
+		"build": "node build-esm.js",
+		"doc": "jsdoc2md --files src/index.js --template README.hbs > README.md"
+	},
+	"gitHead": "8fb60ae0c5a13fb7f31fc29d028d889b22091bfa"
 }
