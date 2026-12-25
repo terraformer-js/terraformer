@@ -8,6 +8,13 @@ test("should exist", () => {
 	assert.ok(toGeographic);
 });
 
+// even with the same exact Node.js/V8 runtime
+// a silicon mac chip will return slightly different results than our ubuntu github actions test runner
+const roundCoords = (arr, decimals = 6) =>
+	Array.isArray(arr)
+		? arr.map((v) => roundCoords(v, decimals))
+		: Number(arr.toFixed(decimals));
+
 test("should project a GeoJSON Point in WGS84 to Web Mercator", () => {
 	const input = {
 		type: "Point",
@@ -119,7 +126,13 @@ test("should project a GeoJSON MultiLineString to Web Mercator.", () => {
 		},
 	};
 	toMercator(input);
-	assert.deepStrictEqual(input, expectedOutput);
+
+	assert.deepStrictEqual(input.type, expectedOutput.type);
+	assert.deepStrictEqual(input.crs, expectedOutput.crs);
+	assert.deepStrictEqual(
+		roundCoords(input.coordinates, 8),
+		roundCoords(expectedOutput.coordinates, 8),
+	);
 });
 
 test("should project a GeoJSON Polygon to Web Mercator.", () => {
@@ -153,7 +166,13 @@ test("should project a GeoJSON Polygon to Web Mercator.", () => {
 		},
 	};
 	toMercator(input);
-	assert.deepStrictEqual(input, expectedOutput);
+
+	assert.deepStrictEqual(input.type, expectedOutput.type);
+	assert.deepStrictEqual(input.crs, expectedOutput.crs);
+	assert.deepStrictEqual(
+		roundCoords(input.coordinates, 8),
+		roundCoords(expectedOutput.coordinates, 8),
+	);
 });
 
 test("should project a GeoJSON MultiPolygon to Web Mercator.", () => {

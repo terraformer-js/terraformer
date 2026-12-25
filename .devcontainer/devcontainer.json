@@ -1,4 +1,0 @@
-{
-	"image": "mcr.microsoft.com/devcontainers/javascript-node:26",
-	"runArgs": ["--platform=linux/amd64"]
-}
