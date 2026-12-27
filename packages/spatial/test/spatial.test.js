@@ -1592,3 +1592,189 @@ test("should return false if coordinatesEqual are given non-equal lengths.", () 
 test("should return false if coordinatesEqual coordinates are non-equal lengths.", () => {
 	assert.strictEqual(coordinatesEqual([[1, 2]], [[1, 2, 3]]), false);
 });
+
+// a square with an optional square hole
+const square = (x, y, size, holeSize) => {
+	const ring = (x, y, size) => [
+		[x, y],
+		[x, y + size],
+		[x + size, y + size],
+		[x + size, y],
+		[x, y],
+	];
+	const margin = (size - holeSize) / 2;
+	return holeSize
+		? [ring(x, y, size), ring(x + margin, y + margin, holeSize)]
+		: [ring(x, y, size)];
+};
+
+test("should return true if a polygon is within any polygon of a multipolygon.", () => {
+	const multiPolygon = {
+		type: "MultiPolygon",
+		coordinates: [square(0, 0, 10), square(20, 0, 10)],
+	};
+
+	assert.strictEqual(
+		within({ type: "Polygon", coordinates: square(2, 2, 3) }, multiPolygon),
+		true,
+	);
+	assert.strictEqual(
+		within({ type: "Polygon", coordinates: square(22, 2, 3) }, multiPolygon),
+		true,
+	);
+	assert.strictEqual(
+		within({ type: "Polygon", coordinates: square(12, 2, 3) }, multiPolygon),
+		false,
+	);
+});
+
+test("should compare every polygon when a multipolygon is within a multipolygon.", () => {
+	const multiPolygon = {
+		type: "MultiPolygon",
+		coordinates: [square(0, 0, 10), square(20, 0, 10)],
+	};
+
+	assert.strictEqual(within(multiPolygon, multiPolygon), true);
+	assert.strictEqual(
+		within(
+			{
+				type: "MultiPolygon",
+				coordinates: [square(2, 2, 3), square(22, 2, 3)],
+			},
+			multiPolygon,
+		),
+		true,
+	);
+	assert.strictEqual(
+		within(
+			{
+				type: "MultiPolygon",
+				coordinates: [square(2, 2, 3), square(40, 2, 3)],
+			},
+			multiPolygon,
+		),
+		false,
+	);
+});
+
+test("should return true if the points of a multipoint are within different polygons of a multipolygon.", () => {
+	assert.strictEqual(
+		within(
+			{
+				type: "MultiPoint",
+				coordinates: [
+					[5, 5],
+					[25, 5],
+				],
+			},
+			{
+				type: "MultiPolygon",
+				coordinates: [square(0, 0, 10), square(20, 0, 10)],
+			},
+		),
+		true,
+	);
+});
+
+test("should consider holes when a polygon is within a polygon.", () => {
+	const outer = { type: "Polygon", coordinates: square(0, 0, 10, 2) };
+
+	// around the hole
+	assert.strictEqual(
+		within({ type: "Polygon", coordinates: square(2, 2, 6) }, outer),
+		false,
+	);
+	assert.strictEqual(
+		within({ type: "Polygon", coordinates: square(2, 2, 6, 4) }, outer),
+		true,
+	);
+	// larger, but with the same hole
+	assert.strictEqual(
+		within({ type: "Polygon", coordinates: square(-5, -5, 20, 2) }, outer),
+		false,
+	);
+});
+
+test("should return false if a linestring leaves a polygon between its positions.", () => {
+	assert.strictEqual(
+		within(
+			{
+				type: "LineString",
+				coordinates: [
+					[1, 5],
+					[9, 5],
+				],
+			},
+			{ type: "Polygon", coordinates: square(0, 0, 10, 2) },
+		),
+		false,
+	);
+});
+
+test("should return true when one part of a multi geometry intersects a polygon without crossing its edges.", () => {
+	const polygon = { type: "Polygon", coordinates: square(0, 0, 10) };
+
+	assert.strictEqual(
+		intersects(
+			{
+				type: "MultiPoint",
+				coordinates: [
+					[20, 20],
+					[5, 5],
+				],
+			},
+			polygon,
+		),
+		true,
+	);
+	assert.strictEqual(
+		intersects(
+			{
+				type: "MultiLineString",
+				coordinates: [
+					[
+						[20, 20],
+						[21, 21],
+					],
+					[
+						[4, 4],
+						[5, 5],
+					],
+				],
+			},
+			polygon,
+		),
+		true,
+	);
+	assert.strictEqual(
+		intersects(
+			{
+				type: "MultiLineString",
+				coordinates: [
+					[
+						[20, 20],
+						[21, 21],
+					],
+					[
+						[14, 4],
+						[15, 5],
+					],
+				],
+			},
+			polygon,
+		),
+		false,
+	);
+});
+
+test("should use the geometry of a Feature in the first position.", () => {
+	const feature = {
+		type: "Feature",
+		properties: {},
+		geometry: { type: "Polygon", coordinates: square(2, 2, 3) },
+	};
+	const polygon = { type: "Polygon", coordinates: square(0, 0, 10) };
+
+	assert.strictEqual(within(feature, polygon), true);
+	assert.strictEqual(intersects(feature, polygon), true);
+});

@@ -122,6 +122,24 @@ export function warn(...args) {
 export const hasHoles = (geojson) => geojson.coordinates.length > 1;
 
 /*
+Internal: Returns the single geometries that a multi geometry consists of
+*/
+export const getParts = (geojson) => {
+	if (
+		geojson.type === "MultiPoint" ||
+		geojson.type === "MultiLineString" ||
+		geojson.type === "MultiPolygon"
+	) {
+		const type = geojson.type.slice("Multi".length);
+		return (geojson.coordinates || []).map((coordinates) => ({
+			type,
+			coordinates,
+		}));
+	}
+	return [geojson];
+};
+
+/*
 Internal: Loop over each array in a geojson object and apply a function to it. Used by spatial reference converters.
 */
 const eachPosition = (coordinates, func) => {
