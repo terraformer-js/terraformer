@@ -157,7 +157,7 @@ export {
 	/**
 	 * Determine whether input GeoJSON has a [convex](https://en.wikipedia.org/wiki/Convex_set) shape.
 	 * @function
-	 * @param {Object} GeoJSON - The input [GeoJSON](https://tools.ietf.org/html/rfc7946) Geometry, Feature, GeometryCollection or FeatureCollection.
+	 * @param {Object} GeoJSON - The input [GeoJSON](https://tools.ietf.org/html/rfc7946) Polygon, a Feature with a Polygon, or the coordinates of a single ring. Other types return `false`.
 	 * @return {Boolean} Yes/No
 	 * ```js
 	 * import { isConvex } from "@terraformer/spatial"

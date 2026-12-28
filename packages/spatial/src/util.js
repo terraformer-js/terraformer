@@ -37,7 +37,7 @@ const cmp = (a, b) => {
 /*
   Internal: used to determine turn
   */
-const turn = (p, q, r) => {
+export const turn = (p, q, r) => {
 	// Returns -1, 0, 1 if p,q,r forms a right, straight, or left turn.
 	return cmp((q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]), 0);
 };
