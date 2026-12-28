@@ -8,4 +8,3 @@ Esri welcomes contributions from anyone and everyone. Please see our [guidelines
 1. `npm run release`
 
 under the hood, this will call `lerna publish`. you'll get a chance to specify `patch | minor | major` and only the packages that have changed since last time will be published.
-
