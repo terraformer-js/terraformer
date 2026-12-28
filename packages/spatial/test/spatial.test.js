@@ -145,6 +145,30 @@ test('should be able to recognize a convex Polygon.', function (t) {
   t.ok(isConvex(GeoJSON.polygons[0].coordinates[0]));
 });
 
+test('should check every corner of a ring for convexity.', function (t) {
+  t.plan(4);
+  // the same L shape, starting at each position: the inner corner can be anywhere
+  const ring = [[0, 0], [2, 0], [2, 1], [1, 1], [1, 2], [0, 2]];
+  const rotated = ring.map((_, i) => ring.slice(i).concat(ring.slice(0, i + 1)));
+  t.notOk(rotated.some(isConvex));
+  // a repeated position does not hide the inner corner
+  t.notOk(isConvex([[0, 0], [2, 0], [2, 1], [1, 1], [1, 1], [1, 2], [0, 2], [0, 0]]));
+  // a position in the middle of a side of a square
+  t.ok(isConvex([[0, 0], [1, 0], [2, 0], [2, 2], [0, 2], [0, 0]]));
+  t.ok(isConvex([[0, 0], [0, 2], [2, 2], [2, 0], [1, 0], [0, 0]]));
+});
+
+test('should check the convexity of GeoJSON objects.', function (t) {
+  t.plan(5);
+  const convex = { type: 'Polygon', coordinates: [[[100, 0], [-45, 122], [80, -60], [100, 0]]] };
+  const concave = { type: 'Polygon', coordinates: [[[0, 0], [2, 0], [2, 1], [1, 1], [1, 2], [0, 2], [0, 0]]] };
+  t.ok(isConvex(convex));
+  t.notOk(isConvex(concave));
+  t.ok(isConvex({ type: 'Feature', properties: {}, geometry: convex }));
+  t.notOk(isConvex({ type: 'Feature', properties: {}, geometry: concave }));
+  t.notOk(isConvex(GeoJSON.polygons[3])); // has a hole
+});
+
 test('should calculate the bounds of a Polygon.', function (t) {
   t.plan(1);
   t.deepEqual(calculateBounds(GeoJSON.polygons[2]), [100, 0, 101, 1]);
