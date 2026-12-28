@@ -1,4 +1,4 @@
-name: Dependabot auto-merge
+name: Dependabot - enable auto-merge and approve
 on: pull_request
 
 permissions:
@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
-      - name: Enable auto-merge for Dependabot PRs
-        run: gh pr merge --auto --merge "$PR_URL"
+      - name: Enable auto-merge and approve
+        run: gh pr merge --auto --merge "$PR_URL" && gh pr review --approve "$PR_URL"
         env:
           PR_URL: ${{github.event.pull_request.html_url}}
           GH_TOKEN: ${{secrets.GITHUB_TOKEN}}

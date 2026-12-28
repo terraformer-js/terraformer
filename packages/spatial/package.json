@@ -1,45 +1,39 @@
 {
-  "name": "@terraformer/spatial",
-  "description": "Spatial predicates for GeoJSON.",
-  "version": "2.2.2",
-  "author": "Patrick Arlt <patrick.arlt@gmail.com>",
-  "bugs": {
-    "url": "https://github.com/terraformer-js/terraformer/issues"
-  },
-  "contributors": [
-    "Patrick Arlt <parlt@esri.com> (http://patrickarlt.com)",
-    "Jerry Sievert <code@legitimatesounding.com> (http://legitimatesounding.com)",
-    "John Gravois <john@bikebbq.com>"
-  ],
-  "dependencies": {
-    "@terraformer/common": "^2.2.2"
-  },
-  "files": [
-    "dist/**"
-  ],
-  "homepage": "https://github.com/terraformer-js/terraformer",
-  "keywords": [
-    "arcgis",
-    "convert",
-    "geo",
-    "geojson",
-    "geometry"
-  ],
-  "license": "MIT",
-  "main": "dist/t-spatial.umd.js",
-  "unpkg": "dist/t-spatial.umd.js",
-  "jsdelivr": "dist/t-spatial.umd.js",
-  "module": "dist/t-spatial.esm.js",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/terraformer-js/terraformer"
-  },
-  "scripts": {
-    "build": "rollup -c ../../rollup.umd.config.js && rollup -c ../../rollup.esm.config.js",
-    "doc": "jsdoc2md --files src/index.js --template README.hbs > README.md"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "gitHead": "8fb60ae0c5a13fb7f31fc29d028d889b22091bfa"
+	"name": "@terraformer/spatial",
+	"description": "Spatial predicates for GeoJSON.",
+	"version": "2.2.2",
+	"type": "module",
+	"author": "Patrick Arlt <patrick.arlt@gmail.com>",
+	"bugs": {
+		"url": "https://github.com/terraformer-js/terraformer/issues"
+	},
+	"contributors": [
+		"Patrick Arlt <parlt@esri.com> (http://patrickarlt.com)",
+		"Jerry Sievert <code@legitimatesounding.com> (http://legitimatesounding.com)",
+		"John Gravois <john@bikebbq.com>"
+	],
+	"dependencies": {
+		"@terraformer/common": "^2.2.2"
+	},
+	"files": [
+		"src/**"
+	],
+	"homepage": "https://github.com/terraformer-js/terraformer",
+	"keywords": [
+		"arcgis",
+		"convert",
+		"geo",
+		"geojson",
+		"geometry"
+	],
+	"license": "MIT",
+	"exports": "./src/index.js",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/terraformer-js/terraformer"
+	},
+	"scripts": {
+		"doc": "jsdoc2md --files src/index.js --template README.hbs > README.md"
+	},
+	"gitHead": "8fb60ae0c5a13fb7f31fc29d028d889b22091bfa"
 }
