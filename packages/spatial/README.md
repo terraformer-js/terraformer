@@ -249,8 +249,8 @@ isConvex({
 }) >> true;
 ```
 
-| Param   | Type                | Description                                                                                                          |
-| ------- | ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Param   | Type                | Description                                                                                                                                                  |
+| ------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | GeoJSON | <code>Object</code> | The input [GeoJSON](https://tools.ietf.org/html/rfc7946) Polygon, a Feature with a Polygon, or the coordinates of a single ring. Other types return `false`. |
 
 <a name="module_Terraformer.polygonContainsPoint"></a>
