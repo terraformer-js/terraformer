@@ -502,6 +502,35 @@ test("should parse an ArcGIS MultiPolygon with holes to a GeoJSON MultiPolygon",
 	assert.strictEqual(output.type, "MultiPolygon");
 });
 
+test("should add a hole to the innermost ring that contains it", () => {
+	const square = (min, max) => [
+		[min, min],
+		[min, max],
+		[max, max],
+		[max, min],
+		[min, min],
+	];
+
+	// a lake with an island, and a pond on the island
+	const land = square(0, 100);
+	const lake = square(10, 90).reverse();
+	const island = square(20, 80);
+	const pond = square(40, 60).reverse();
+
+	const landPolygon = [land.toReversed(), lake.toReversed()];
+	const islandPolygon = [island.toReversed(), pond.toReversed()];
+
+	assert.deepStrictEqual(
+		arcgisToGeoJSON({ rings: [land, lake, island, pond] }).coordinates,
+		[landPolygon, islandPolygon],
+	);
+
+	assert.deepStrictEqual(
+		arcgisToGeoJSON({ rings: [island, pond, land, lake] }).coordinates,
+		[islandPolygon, landPolygon],
+	);
+});
+
 test("should still parse holes outside the outer rings", () => {
 	const input = {
 		rings: [
