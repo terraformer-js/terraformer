@@ -86,6 +86,21 @@ test("should calculate the convex hull of a MultiPoint.", () => {
 	]);
 });
 
+test("should not modify the input when calculating a convex hull.", () => {
+	const coordinates = [
+		[0, 0],
+		[5, 5],
+		[1, 3],
+		[9, 0],
+	];
+
+	for (const type of ["MultiPoint", "LineString"]) {
+		const input = { type, coordinates: coordinates.slice() };
+		convexHull(input);
+		assert.deepStrictEqual(input, { type, coordinates });
+	}
+});
+
 test("should return null when the convex hull wouldnt be a valid Polygon.", () => {
 	assert.strictEqual(convexHull(GeoJSON.multiPoints[2]), null);
 });

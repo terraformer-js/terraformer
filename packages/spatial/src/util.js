@@ -79,10 +79,12 @@ export const coordinateConvexHull = (points) => {
 	}
 
 	// Returns the points on the convex hull of points in CCW order.
-	const hull = [points.sort(compSort)[0]];
+	// Sort a copy, points can be the coordinates of the input geometry.
+	const sorted = points.slice().sort(compSort);
+	const hull = [sorted[0]];
 
 	for (let p = 0; p < hull.length; p++) {
-		const q = nextHullPoint(points, hull[p]);
+		const q = nextHullPoint(sorted, hull[p]);
 
 		if (q !== hull[0]) {
 			hull.push(q);
