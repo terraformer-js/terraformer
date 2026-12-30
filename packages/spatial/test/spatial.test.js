@@ -1608,173 +1608,66 @@ const square = (x, y, size, holeSize) => {
 		: [ring(x, y, size)];
 };
 
-test("should return true if a polygon is within any polygon of a multipolygon.", () => {
-	const multiPolygon = {
-		type: "MultiPolygon",
-		coordinates: [square(0, 0, 10), square(20, 0, 10)],
-	};
+const geometry = (type, ...coordinates) => ({ type, coordinates });
+const polygon = (...args) => geometry("Polygon", ...square(...args));
+const multiPolygon = (...parts) => geometry("MultiPolygon", ...parts);
+const multiLine = (...parts) => geometry("MultiLineString", ...parts);
+const twoSquares = multiPolygon(square(0, 0, 10), square(20, 0, 10));
 
-	assert.strictEqual(
-		within({ type: "Polygon", coordinates: square(2, 2, 3) }, multiPolygon),
-		true,
-	);
-	assert.strictEqual(
-		within({ type: "Polygon", coordinates: square(22, 2, 3) }, multiPolygon),
-		true,
-	);
-	assert.strictEqual(
-		within({ type: "Polygon", coordinates: square(12, 2, 3) }, multiPolygon),
-		false,
-	);
+test("should return true if a polygon is within any polygon of a multipolygon.", () => {
+	assert.ok(within(polygon(2, 2, 3), twoSquares));
+	assert.ok(within(polygon(22, 2, 3), twoSquares));
+	assert.ok(!within(polygon(12, 2, 3), twoSquares));
 });
 
 test("should compare every polygon when a multipolygon is within a multipolygon.", () => {
-	const multiPolygon = {
-		type: "MultiPolygon",
-		coordinates: [square(0, 0, 10), square(20, 0, 10)],
-	};
+	const inside = multiPolygon(square(2, 2, 3), square(22, 2, 3));
+	const oneOutside = multiPolygon(square(2, 2, 3), square(40, 2, 3));
 
-	assert.strictEqual(within(multiPolygon, multiPolygon), true);
-	assert.strictEqual(
-		within(
-			{
-				type: "MultiPolygon",
-				coordinates: [square(2, 2, 3), square(22, 2, 3)],
-			},
-			multiPolygon,
-		),
-		true,
-	);
-	assert.strictEqual(
-		within(
-			{
-				type: "MultiPolygon",
-				coordinates: [square(2, 2, 3), square(40, 2, 3)],
-			},
-			multiPolygon,
-		),
-		false,
-	);
+	assert.ok(within(twoSquares, twoSquares));
+	assert.ok(within(inside, twoSquares));
+	assert.ok(!within(oneOutside, twoSquares));
 });
 
 test("should return true if the points of a multipoint are within different polygons of a multipolygon.", () => {
-	assert.strictEqual(
-		within(
-			{
-				type: "MultiPoint",
-				coordinates: [
-					[5, 5],
-					[25, 5],
-				],
-			},
-			{
-				type: "MultiPolygon",
-				coordinates: [square(0, 0, 10), square(20, 0, 10)],
-			},
-		),
-		true,
-	);
+	assert.ok(within(geometry("MultiPoint", [5, 5], [25, 5]), twoSquares));
 });
 
 test("should consider holes when a polygon is within a polygon.", () => {
-	const outer = { type: "Polygon", coordinates: square(0, 0, 10, 2) };
+	const outer = polygon(0, 0, 10, 2);
 
 	// around the hole
-	assert.strictEqual(
-		within({ type: "Polygon", coordinates: square(2, 2, 6) }, outer),
-		false,
-	);
-	assert.strictEqual(
-		within({ type: "Polygon", coordinates: square(2, 2, 6, 4) }, outer),
-		true,
-	);
+	assert.ok(!within(polygon(2, 2, 6), outer));
+	assert.ok(within(polygon(2, 2, 6, 4), outer));
 	// larger, but with the same hole
-	assert.strictEqual(
-		within({ type: "Polygon", coordinates: square(-5, -5, 20, 2) }, outer),
-		false,
-	);
+	assert.ok(!within(polygon(-5, -5, 20, 2), outer));
 });
 
 test("should return false if a linestring leaves a polygon between its positions.", () => {
-	assert.strictEqual(
-		within(
-			{
-				type: "LineString",
-				coordinates: [
-					[1, 5],
-					[9, 5],
-				],
-			},
-			{ type: "Polygon", coordinates: square(0, 0, 10, 2) },
-		),
-		false,
-	);
+	const line = geometry("LineString", [1, 5], [9, 5]);
+
+	assert.ok(!within(line, polygon(0, 0, 10, 2)));
 });
 
 test("should return true when one part of a multi geometry intersects a polygon without crossing its edges.", () => {
-	const polygon = { type: "Polygon", coordinates: square(0, 0, 10) };
+	const outer = polygon(0, 0, 10);
+	const lineFrom = (x, y) => [
+		[x, y],
+		[x + 1, y + 1],
+	];
 
-	assert.strictEqual(
-		intersects(
-			{
-				type: "MultiPoint",
-				coordinates: [
-					[20, 20],
-					[5, 5],
-				],
-			},
-			polygon,
-		),
-		true,
-	);
-	assert.strictEqual(
-		intersects(
-			{
-				type: "MultiLineString",
-				coordinates: [
-					[
-						[20, 20],
-						[21, 21],
-					],
-					[
-						[4, 4],
-						[5, 5],
-					],
-				],
-			},
-			polygon,
-		),
-		true,
-	);
-	assert.strictEqual(
-		intersects(
-			{
-				type: "MultiLineString",
-				coordinates: [
-					[
-						[20, 20],
-						[21, 21],
-					],
-					[
-						[14, 4],
-						[15, 5],
-					],
-				],
-			},
-			polygon,
-		),
-		false,
-	);
+	assert.ok(intersects(geometry("MultiPoint", [20, 20], [5, 5]), outer));
+	assert.ok(intersects(multiLine(lineFrom(20, 20), lineFrom(4, 4)), outer));
+	assert.ok(!intersects(multiLine(lineFrom(20, 20), lineFrom(14, 4)), outer));
 });
 
 test("should use the geometry of a Feature in the first position.", () => {
 	const feature = {
 		type: "Feature",
 		properties: {},
-		geometry: { type: "Polygon", coordinates: square(2, 2, 3) },
+		geometry: polygon(2, 2, 3),
 	};
-	const polygon = { type: "Polygon", coordinates: square(0, 0, 10) };
 
-	assert.strictEqual(within(feature, polygon), true);
-	assert.strictEqual(intersects(feature, polygon), true);
+	assert.ok(within(feature, polygon(0, 0, 10)));
+	assert.ok(intersects(feature, polygon(0, 0, 10)));
 });
