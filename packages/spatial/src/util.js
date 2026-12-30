@@ -125,17 +125,14 @@ export const hasHoles = (geojson) => geojson.coordinates.length > 1;
 Internal: Returns the single geometries that a multi geometry consists of
 */
 export const getParts = (geojson) => {
-	if (
-		geojson.type === "MultiPoint" ||
-		geojson.type === "MultiLineString" ||
-		geojson.type === "MultiPolygon"
-	) {
+	if (geojson.type.startsWith("Multi")) {
 		const type = geojson.type.slice("Multi".length);
 		return (geojson.coordinates || []).map((coordinates) => ({
 			type,
 			coordinates,
 		}));
 	}
+	// a single geometry is its own only part, so callers can loop over any type
 	return [geojson];
 };
 
