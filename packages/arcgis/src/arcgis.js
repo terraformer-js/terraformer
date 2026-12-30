@@ -3,7 +3,12 @@ import {
 	coordinatesContainPoint,
 } from "@terraformer/common";
 
-import { closeRing, ringIsClockwise, shallowClone } from "./helpers.js";
+import {
+	closeRing,
+	ringArea,
+	ringIsClockwise,
+	shallowClone,
+} from "./helpers.js";
 
 const coordinatesContainCoordinates = (outer, inner) => {
 	const intersects = arrayIntersectsArray(outer, inner);
@@ -45,21 +50,28 @@ const convertRingsToGeoJSON = (rings) => {
 		// pop a hole off out stack
 		hole = holes.pop();
 
-		// loop over all outer rings and see if they contain our hole.
-		let contained = false;
+		// loop over all outer rings and find the smallest one that contains our hole.
+		// outer rings can be nested, like an island in a lake
+		let container = null;
+		let containerArea = Infinity;
 		for (x = outerRings.length - 1; x >= 0; x--) {
 			outerRing = outerRings[x][0];
-			if (coordinatesContainCoordinates(outerRing, hole)) {
-				// the hole is contained push it into our polygon
-				outerRings[x].push(hole);
-				contained = true;
-				break;
+			const area = ringArea(outerRing);
+			if (
+				area < containerArea &&
+				coordinatesContainCoordinates(outerRing, hole)
+			) {
+				container = outerRings[x];
+				containerArea = area;
 			}
 		}
 
-		// ring is not contained in any outer ring
-		// sometimes this happens https://github.com/Esri/esri-leaflet/issues/320
-		if (!contained) {
+		if (container) {
+			// the hole is contained push it into our polygon
+			container.push(hole);
+		} else {
+			// ring is not contained in any outer ring
+			// sometimes this happens https://github.com/Esri/esri-leaflet/issues/320
 			uncontainedHoles.push(hole);
 		}
 	}

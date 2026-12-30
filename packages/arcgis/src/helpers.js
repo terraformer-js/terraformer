@@ -11,10 +11,9 @@ export const closeRing = (coordinates) => {
 	return coordinates;
 };
 
-// determine if polygon ring coordinates are clockwise. clockwise signifies outer ring, counter-clockwise an inner ring
-// or hole. this logic was found at http://stackoverflow.com/questions/1165647/how-to-determine-if-a-list-of-polygon-
-// points-are-in-clockwise-order
-export const ringIsClockwise = (ringToTest) => {
+// twice the signed area of a ring, positive when the ring is clockwise. this logic was found at
+// http://stackoverflow.com/questions/1165647/how-to-determine-if-a-list-of-polygon-points-are-in-clockwise-order
+const doubleSignedArea = (ringToTest) => {
 	let total = 0;
 	let i = 0;
 	const rLength = ringToTest.length;
@@ -25,8 +24,15 @@ export const ringIsClockwise = (ringToTest) => {
 		total += (pt2[0] - pt1[0]) * (pt2[1] + pt1[1]);
 		pt1 = pt2;
 	}
-	return total >= 0;
+	return total;
 };
+
+// determine if polygon ring coordinates are clockwise. clockwise signifies outer ring, counter-clockwise an inner ring
+// or hole.
+export const ringIsClockwise = (ringToTest) =>
+	doubleSignedArea(ringToTest) >= 0;
+
+export const ringArea = (ring) => Math.abs(doubleSignedArea(ring)) / 2;
 
 // This function ensures that rings are oriented in the right directions
 // outer rings are clockwise, holes are counterclockwise
