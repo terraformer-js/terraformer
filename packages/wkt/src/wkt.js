@@ -15,7 +15,7 @@ function PointArray(point) {
 
 PointArray.prototype.addPoint = function (point) {
 	if (point.type === "PointArray") {
-		this.data = this.data.concat(point.data);
+		this.data.push(...point.data);
 	} else {
 		this.data.push(point);
 	}
