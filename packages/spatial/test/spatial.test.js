@@ -1592,3 +1592,82 @@ test("should return false if coordinatesEqual are given non-equal lengths.", () 
 test("should return false if coordinatesEqual coordinates are non-equal lengths.", () => {
 	assert.strictEqual(coordinatesEqual([[1, 2]], [[1, 2, 3]]), false);
 });
+
+// a square with an optional square hole
+const square = (x, y, size, holeSize) => {
+	const ring = (x, y, size) => [
+		[x, y],
+		[x, y + size],
+		[x + size, y + size],
+		[x + size, y],
+		[x, y],
+	];
+	const margin = (size - holeSize) / 2;
+	return holeSize
+		? [ring(x, y, size), ring(x + margin, y + margin, holeSize)]
+		: [ring(x, y, size)];
+};
+
+const geometry = (type, ...coordinates) => ({ type, coordinates });
+const polygon = (...args) => geometry("Polygon", ...square(...args));
+const multiPolygon = (...parts) => geometry("MultiPolygon", ...parts);
+const multiLine = (...parts) => geometry("MultiLineString", ...parts);
+const twoSquares = multiPolygon(square(0, 0, 10), square(20, 0, 10));
+
+test("should return true if a polygon is within any polygon of a multipolygon.", () => {
+	assert.ok(within(polygon(2, 2, 3), twoSquares));
+	assert.ok(within(polygon(22, 2, 3), twoSquares));
+	assert.ok(!within(polygon(12, 2, 3), twoSquares));
+});
+
+test("should compare every polygon when a multipolygon is within a multipolygon.", () => {
+	const inside = multiPolygon(square(2, 2, 3), square(22, 2, 3));
+	const oneOutside = multiPolygon(square(2, 2, 3), square(40, 2, 3));
+
+	assert.ok(within(twoSquares, twoSquares));
+	assert.ok(within(inside, twoSquares));
+	assert.ok(!within(oneOutside, twoSquares));
+});
+
+test("should return true if the points of a multipoint are within different polygons of a multipolygon.", () => {
+	assert.ok(within(geometry("MultiPoint", [5, 5], [25, 5]), twoSquares));
+});
+
+test("should consider holes when a polygon is within a polygon.", () => {
+	const outer = polygon(0, 0, 10, 2);
+
+	// around the hole
+	assert.ok(!within(polygon(2, 2, 6), outer));
+	assert.ok(within(polygon(2, 2, 6, 4), outer));
+	// larger, but with the same hole
+	assert.ok(!within(polygon(-5, -5, 20, 2), outer));
+});
+
+test("should return false if a linestring leaves a polygon between its positions.", () => {
+	const line = geometry("LineString", [1, 5], [9, 5]);
+
+	assert.ok(!within(line, polygon(0, 0, 10, 2)));
+});
+
+test("should return true when one part of a multi geometry intersects a polygon without crossing its edges.", () => {
+	const outer = polygon(0, 0, 10);
+	const lineFrom = (x, y) => [
+		[x, y],
+		[x + 1, y + 1],
+	];
+
+	assert.ok(intersects(geometry("MultiPoint", [20, 20], [5, 5]), outer));
+	assert.ok(intersects(multiLine(lineFrom(20, 20), lineFrom(4, 4)), outer));
+	assert.ok(!intersects(multiLine(lineFrom(20, 20), lineFrom(14, 4)), outer));
+});
+
+test("should use the geometry of a Feature in the first position.", () => {
+	const feature = {
+		type: "Feature",
+		properties: {},
+		geometry: polygon(2, 2, 3),
+	};
+
+	assert.ok(within(feature, polygon(0, 0, 10)));
+	assert.ok(intersects(feature, polygon(0, 0, 10)));
+});

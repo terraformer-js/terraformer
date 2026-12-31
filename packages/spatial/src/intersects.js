@@ -1,42 +1,39 @@
 import { arraysIntersectArrays } from "@terraformer/common";
 
-import { warn } from "./util.js";
+import { getParts, warn } from "./util.js";
 import { within } from "./within.js";
 
+const isPoint = (geoJSON) =>
+	geoJSON.type === "Point" || geoJSON.type === "MultiPoint";
+
 export const intersects = (geoJSON, comparisonGeoJSON) => {
-	// if we are passed a feature, use the polygon inside instead
+	// if we are passed a feature, use the geometry inside instead
+	if (geoJSON.type === "Feature") {
+		geoJSON = geoJSON.geometry;
+	}
+
 	if (comparisonGeoJSON.type === "Feature") {
 		comparisonGeoJSON = comparisonGeoJSON.geometry;
 	}
 
+	// it is enough if one part of a geometry intersects one part of the other one
+	const comparisonParts = getParts(comparisonGeoJSON);
 	if (
-		within(geoJSON, comparisonGeoJSON) ||
-		within(comparisonGeoJSON, geoJSON)
+		getParts(geoJSON).some((part) =>
+			comparisonParts.some(
+				(comparisonPart) =>
+					within(part, comparisonPart) || within(comparisonPart, part),
+			),
+		)
 	) {
 		return true;
 	}
 
-	if (
-		geoJSON.type === "MultiPolygon" &&
-		multipolygonIntersection(geoJSON, comparisonGeoJSON)
-	) {
-		return true;
-	}
-
-	if (
-		geoJSON.type !== "Point" &&
-		geoJSON.type !== "MultiPoint" &&
-		comparisonGeoJSON.type !== "Point" &&
-		comparisonGeoJSON.type !== "MultiPoint"
-	) {
+	if (!isPoint(geoJSON) && !isPoint(comparisonGeoJSON)) {
 		return arraysIntersectArrays(
 			geoJSON.coordinates,
 			comparisonGeoJSON.coordinates,
 		);
-	} else if (geoJSON.type === "Feature") {
-		// in the case of a Feature, use the internal geometry for intersection
-		const inner = geoJSON.geometry;
-		return intersects(inner, comparisonGeoJSON);
 	}
 
 	warn(
@@ -48,16 +45,3 @@ export const intersects = (geoJSON, comparisonGeoJSON) => {
 	);
 	return false;
 };
-
-function multipolygonIntersection(geoJSON, comparisonGeoJSON) {
-	return geoJSON.coordinates.some((coordinates) => {
-		const componentPolygon = {
-			type: "Polygon",
-			coordinates,
-		};
-		return (
-			within(componentPolygon, comparisonGeoJSON) ||
-			within(comparisonGeoJSON, componentPolygon)
-		);
-	});
-}
