@@ -5,6 +5,7 @@
 	"description": "A geographic toolkit for dealing with geometry, geography, formats, and building geodatabases",
 	"main": "index.js",
 	"scripts": {
+		"benchmark": "node benchmark/index.mjs",
 		"build": "npm run build --workspace=@terraformer/wkt",
 		"doc": "npm run doc --workspaces --if-present",
 		"lint": "npx biome check",

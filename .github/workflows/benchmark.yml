@@ -1,0 +1,40 @@
+name: benchmark
+
+on:
+  pull_request:
+    paths:
+      - packages/**
+      - benchmark/**
+      - .github/workflows/benchmark.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: use node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci && npm run build
+      # the checkout is a merge commit and its first parent is the target branch
+      - run: git worktree add ../base HEAD^1
+      - run: npm ci && npm run build
+        working-directory: ../base
+      - run: npm run --silent benchmark -- ../base > benchmark.md
+      - run: cat benchmark.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: benchmark
+          path: benchmark.md
