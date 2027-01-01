@@ -242,6 +242,42 @@ test("should drop m values of features when an ArcGIS feature set has hasM", () 
 	]);
 });
 
+test("should keep z values and drop m values of features when an ArcGIS feature set has hasZ and hasM", () => {
+	const input = {
+		geometryType: "esriGeometryPolyline",
+		hasZ: true,
+		hasM: true,
+		spatialReference: {
+			wkid: 4326,
+		},
+		features: [
+			{
+				attributes: {
+					OBJECTID: 1,
+				},
+				geometry: {
+					paths: [
+						[
+							[1, 2, 3, 4],
+							[5, 6, 7, 8],
+						],
+					],
+					spatialReference: {
+						wkid: 4326,
+					},
+				},
+			},
+		],
+	};
+
+	const output = arcgisToGeoJSON(input);
+
+	assert.deepStrictEqual(output.features[0].geometry.coordinates, [
+		[1, 2, 3],
+		[5, 6, 7],
+	]);
+});
+
 test("should parse an ArcGIS Polygon in a GeoJSON Polygon", () => {
 	const input = {
 		rings: [
