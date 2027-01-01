@@ -112,6 +112,172 @@ test("should parse an ArcGIS Polyline in a GeoJSON LineString and include z valu
 	]);
 });
 
+test("should drop m values when parsing an ArcGIS Polyline with hasM", () => {
+	const input = {
+		hasM: true,
+		paths: [
+			[
+				[97.1, 32.8, 5],
+				[98.6, 31, 6],
+			],
+		],
+		spatialReference: {
+			wkid: 4326,
+		},
+	};
+
+	const output = arcgisToGeoJSON(input);
+
+	assert.deepStrictEqual(output.coordinates, [
+		[97.1, 32.8],
+		[98.6, 31],
+	]);
+});
+
+test("should keep z values and drop m values when parsing an ArcGIS Polyline with hasZ and hasM", () => {
+	const input = {
+		hasZ: true,
+		hasM: true,
+		paths: [
+			[
+				[97.1, 32.8, 100, 5],
+				[98.6, 31, 110, 6],
+			],
+		],
+		spatialReference: {
+			wkid: 4326,
+		},
+	};
+
+	const output = arcgisToGeoJSON(input);
+
+	assert.deepStrictEqual(output.coordinates, [
+		[97.1, 32.8, 100],
+		[98.6, 31, 110],
+	]);
+});
+
+test("should drop m values when parsing an ArcGIS Multipoint with hasM", () => {
+	const input = {
+		hasM: true,
+		points: [
+			[10, 42, 9],
+			[11, 43, 10],
+		],
+		spatialReference: {
+			wkid: 4326,
+		},
+	};
+
+	const output = arcgisToGeoJSON(input);
+
+	assert.deepStrictEqual(output.coordinates, [
+		[10, 42],
+		[11, 43],
+	]);
+});
+
+test("should drop m values when parsing an ArcGIS Polygon with hasM", () => {
+	const input = {
+		hasM: true,
+		rings: [
+			[
+				[0, 0, 1],
+				[0, 10, 2],
+				[10, 10, 3],
+				[10, 0, 4],
+				[0, 0, 1],
+			],
+		],
+		spatialReference: {
+			wkid: 4326,
+		},
+	};
+
+	const output = arcgisToGeoJSON(input);
+
+	assert.deepStrictEqual(output.coordinates, [
+		[
+			[0, 0],
+			[10, 0],
+			[10, 10],
+			[0, 10],
+			[0, 0],
+		],
+	]);
+});
+
+test("should drop m values of features when an ArcGIS feature set has hasM", () => {
+	const input = {
+		geometryType: "esriGeometryPolyline",
+		hasM: true,
+		spatialReference: {
+			wkid: 4326,
+		},
+		features: [
+			{
+				attributes: {
+					OBJECTID: 1,
+				},
+				geometry: {
+					paths: [
+						[
+							[1, 2, 7],
+							[3, 4, 8],
+						],
+					],
+					spatialReference: {
+						wkid: 4326,
+					},
+				},
+			},
+		],
+	};
+
+	const output = arcgisToGeoJSON(input);
+
+	assert.deepStrictEqual(output.features[0].geometry.coordinates, [
+		[1, 2],
+		[3, 4],
+	]);
+});
+
+test("should keep z values and drop m values of features when an ArcGIS feature set has hasZ and hasM", () => {
+	const input = {
+		geometryType: "esriGeometryPolyline",
+		hasZ: true,
+		hasM: true,
+		spatialReference: {
+			wkid: 4326,
+		},
+		features: [
+			{
+				attributes: {
+					OBJECTID: 1,
+				},
+				geometry: {
+					paths: [
+						[
+							[1, 2, 3, 4],
+							[5, 6, 7, 8],
+						],
+					],
+					spatialReference: {
+						wkid: 4326,
+					},
+				},
+			},
+		],
+	};
+
+	const output = arcgisToGeoJSON(input);
+
+	assert.deepStrictEqual(output.features[0].geometry.coordinates, [
+		[1, 2, 3],
+		[5, 6, 7],
+	]);
+});
+
 test("should parse an ArcGIS Polygon in a GeoJSON Polygon", () => {
 	const input = {
 		rings: [
