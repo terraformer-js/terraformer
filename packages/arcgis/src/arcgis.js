@@ -117,6 +117,22 @@ const getId = (attributes, idAttribute) => {
 	throw Error("No valid id attribute found");
 };
 
+// ArcGIS stores an m value after x, y and z when hasM is true. GeoJSON reads
+// the third value of a position as z, so the m value has to be dropped
+const withoutM = (positions, hasZ) =>
+	positions.map((position) => position.slice(0, hasZ ? 3 : 2));
+
+// the geometries of a feature set leave hasZ and hasM to the feature set
+const withFeatureSetDimensions = (feature, featureSet) => {
+	if (!featureSet.hasM || !feature.geometry) {
+		return feature;
+	}
+	return {
+		...feature,
+		geometry: { hasZ: featureSet.hasZ, hasM: true, ...feature.geometry },
+	};
+};
+
 export const arcgisToGeoJSON = (arcgis, idAttribute) => {
 	let geojson = {};
 
@@ -124,7 +140,12 @@ export const arcgisToGeoJSON = (arcgis, idAttribute) => {
 		geojson.type = "FeatureCollection";
 		geojson.features = [];
 		for (let i = 0; i < arcgis.features.length; i++) {
-			geojson.features.push(arcgisToGeoJSON(arcgis.features[i], idAttribute));
+			geojson.features.push(
+				arcgisToGeoJSON(
+					withFeatureSetDimensions(arcgis.features[i], arcgis),
+					idAttribute,
+				),
+			);
 		}
 	}
 
@@ -138,21 +159,30 @@ export const arcgisToGeoJSON = (arcgis, idAttribute) => {
 
 	if (arcgis.points) {
 		geojson.type = "MultiPoint";
-		geojson.coordinates = arcgis.points.slice(0);
+		geojson.coordinates = arcgis.hasM
+			? withoutM(arcgis.points, arcgis.hasZ)
+			: arcgis.points.slice(0);
 	}
 
 	if (arcgis.paths) {
-		if (arcgis.paths.length === 1) {
+		const paths = arcgis.hasM
+			? arcgis.paths.map((path) => withoutM(path, arcgis.hasZ))
+			: arcgis.paths;
+		if (paths.length === 1) {
 			geojson.type = "LineString";
-			geojson.coordinates = arcgis.paths[0].slice(0);
+			geojson.coordinates = paths[0].slice(0);
 		} else {
 			geojson.type = "MultiLineString";
-			geojson.coordinates = arcgis.paths.slice(0);
+			geojson.coordinates = paths.slice(0);
 		}
 	}
 
 	if (arcgis.rings) {
-		geojson = convertRingsToGeoJSON(arcgis.rings.slice(0));
+		geojson = convertRingsToGeoJSON(
+			arcgis.hasM
+				? arcgis.rings.map((ring) => withoutM(ring, arcgis.hasZ))
+				: arcgis.rings.slice(0),
+		);
 	}
 
 	if (
