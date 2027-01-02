@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { geojsonToWKT } from "../src/index.js";
+import { geojsonToWKT, wktToGeoJSON } from "../src/index.js";
 
 test("should exist", () => {
 	assert.ok(geojsonToWKT);
@@ -580,6 +580,42 @@ test("should convert a Geometry Collection", () => {
 		output,
 		"GEOMETRYCOLLECTION(POINT (100 0), LINESTRING (101 0, 102 1))",
 	);
+});
+
+test("should convert an empty GEOMETRYCOLLECTION", () => {
+	const input = {
+		type: "GeometryCollection",
+		geometries: [],
+	};
+
+	const output = geojsonToWKT(input);
+
+	assert.deepStrictEqual(output, "GEOMETRYCOLLECTION EMPTY");
+	assert.deepStrictEqual(wktToGeoJSON(output), input);
+});
+
+test("should convert an empty GEOMETRYCOLLECTION nested in another one", () => {
+	const input = {
+		type: "GeometryCollection",
+		geometries: [
+			{
+				type: "Point",
+				coordinates: [100.0, 0.0],
+			},
+			{
+				type: "GeometryCollection",
+				geometries: [],
+			},
+		],
+	};
+
+	const output = geojsonToWKT(input);
+
+	assert.deepStrictEqual(
+		output,
+		"GEOMETRYCOLLECTION(POINT (100 0), GEOMETRYCOLLECTION EMPTY)",
+	);
+	assert.deepStrictEqual(wktToGeoJSON(output), input);
 });
 
 test("should fail a conversion on an unknown type", () => {

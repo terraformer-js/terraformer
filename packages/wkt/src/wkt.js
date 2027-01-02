@@ -363,6 +363,10 @@ export const geojsonToWKT = (geojson) => {
 		case "MultiPolygon":
 			return multiPolygonToWKTMultiPolygon(geojson);
 		case "GeometryCollection":
+			if (geojson.geometries.length === 0) {
+				return `${ret} EMPTY`;
+			}
+
 			for (let i = 0; i < geojson.geometries.length; i++) {
 				parts.push(geojsonToWKT(geojson.geometries[i]));
 			}
